@@ -340,8 +340,8 @@ body.crm{color-scheme:light;--w:29 47 69;--bg:#edf4f5;--a:#0c7a80;--b:#2f69c0;--
 #ghq{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1s;pointer-events:none}.ghon #ghq{opacity:1}.ghon #hq{display:none}
 body.gho{color-scheme:dark;--w:169 184 255;--bg:#0a1024;--a:#f4c04f;--b:#e9a13f;--c:#8fb4ff;--ink:#f5f6f7;--mut:#b9c0d4;--on:#15181b;--pop:#141a30;--deep:#0a102499;--line:#a9b8ff24;--good:#9ddcb6;--warn:#ffdc92;--bad:#ff9f91;color:var(--ink)}
 body.gho .g{border-radius:16px;border-color:#a9b8ff24!important;background:linear-gradient(180deg,#2a3260cc,#1c2348cc)!important;box-shadow:inset 0 1px 0 #c5d0ff3d!important}body.gho .g::after{display:none}
-/* Ghost: the business chart */
-body.gho #side{background:#0d1430f2!important}.och+.okm:empty{display:none}#dzt [aria-pressed=true]{background:var(--a);color:var(--on)}
+/* Ghost: the companies, their chart and designations */
+body.gho #side{background:#0d1430f2!important}.ocm>.okm:empty{display:none}#dzt [aria-pressed=true]{background:var(--a);color:var(--on)}
 .ocw{display:grid;gap:16px;align-items:start}.ocm{display:grid;gap:16px}.ocp{min-width:0}.ocp>.g{display:grid;gap:14px}.ocp h3{margin:6px 0 -8px}.ocp .bar a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:13px;border:1px solid var(--line);color:inherit;text-decoration:none}
 .ocd{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.ocd dt{color:var(--mut)}.ocd dd{margin:0;text-align:right;overflow-wrap:anywhere}
 @media(min-width:1001px){.ocw.open{grid-template-columns:minmax(0,1fr) 370px}.ocp{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;border-radius:16px}}
@@ -353,8 +353,15 @@ body.gho #side{background:#0d1430f2!important}.och+.okm:empty{display:none}#dzt 
 .ocn.co{grid-template-columns:1fr;text-align:center;background:var(--a);color:var(--on)}.ocn.co b{font-size:19px}.ocn.co small{color:inherit}.ocn.head{border-color:color-mix(in srgb,var(--b) 70%,transparent)}.ocn.manager{border-color:color-mix(in srgb,var(--c) 60%,transparent)}.ocn[aria-pressed=true]{outline:3px solid var(--a);outline-offset:2px}
 .ocs{display:grid;gap:9px;padding:14px 0 0 22px!important;position:relative}.ocs>li{position:relative}.ocs>li::before{content:"";position:absolute;left:-13px;top:-14px;bottom:50%;width:12px;border:solid var(--ln);border-width:0 0 2px 2px;border-radius:0 0 0 9px}.ocs>li:not(:last-child)::after{content:"";position:absolute;left:-13px;top:0;bottom:-9px;border-left:2px solid var(--ln)}.ocs .ocn{width:194px}.oad button{border-style:dashed;background:none;color:var(--mut);min-height:40px;width:194px;text-align:left}.ocr>.oad button{width:150px;text-align:center}.oad button:hover{color:var(--ink)}
 .ocl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.olv{list-style:none;margin:12px 0 0;padding:0}.olv li{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.olv .lv{justify-self:start}
-@media(max-width:760px){.oc{padding:16px 14px}.oc .ocr{display:grid;width:auto;min-width:0;gap:10px}.oc .ocr>li{padding:0;align-items:stretch}.oc .ocr .ocr{padding:10px 0 0 18px}.oc .ocr .ocr::before,.oc .ocr .ocr>li::after{display:none}.oc .ocr .ocr>li::before{right:auto;left:-10px;top:-10px;width:10px;height:42px;border:solid var(--ln)!important;border-width:0 0 2px 2px!important;border-radius:0 0 0 9px}.oc .ocr .ocr>li:not(:last-child)::after{display:block;left:-10px;top:0;bottom:-10px;width:0;height:auto;border:0;border-left:2px solid var(--ln)}.oc .ocn,.oad button,.ocr>.oad button{width:100%;text-align:left}.ocs{padding-left:18px!important}.ocs>li::before,.ocs>li:not(:last-child)::after{left:-10px}.ocs>li::before{width:10px}.olv li{grid-template-columns:1fr auto}.olv li>span:nth-child(2){grid-row:2;grid-column:1/-1}}
+.tt{font-style:normal;font-weight:600;font-size:12px;padding:1px 6px;border-radius:7px;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--ink)}
+.cbk{display:inline-flex;gap:8px;align-items:center;margin-bottom:12px}.cbk svg{width:18px;height:18px}.cnm{font-size:clamp(24px,3vw,34px);overflow-wrap:anywhere}.cof,.dsf{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.cof label{flex:1 1 240px;max-width:420px}.cof .err{flex-basis:100%;margin:0}
+.cos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}.coc{display:grid;gap:4px;text-align:left;white-space:normal;padding:22px;border-radius:22px;min-height:190px;align-content:start}.coc:hover{border-color:var(--a)}.coc b{font-size:23px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}.coc small{font-size:15px;color:var(--mut)}
+.cof2{display:flex;align-items:center;min-height:38px;margin:14px 0;--z:38px}.cof2>*{margin-right:-9px}.cof2 i{font-style:normal;margin-left:17px;color:var(--mut)}.cts{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;align-self:end}.cts span{display:grid;justify-items:center;padding:6px 0;border-radius:10px;background:rgb(var(--w)/.06);color:var(--mut);font-size:15px}.cts em{font-style:normal;font-size:12px}.cts .on{background:color-mix(in srgb,var(--a) 24%,transparent);color:var(--ink);font-weight:600}.cts .on em{font-weight:500}
+.cgo{list-style:none;counter-reset:c;margin:14px 0 0;padding:0}.cgo li{counter-increment:c;display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.cgo li::before{content:counter(c);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--a);color:var(--on);font-weight:600}.cgo p{margin:2px 0 0}.cgm{border-top:1px solid var(--line);padding-top:16px;justify-content:space-between}
+.stp{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}.stp>li{display:flex;gap:16px;align-items:center;margin-left:calc((5 - var(--i))*30px);padding:14px 16px;border-radius:16px;background:rgb(var(--w)/.05);border:1px solid var(--line);border-left:4px solid color-mix(in srgb,var(--a) calc(100% - var(--i)*13%),var(--line))}.stn{font-size:25px;font-weight:600;width:44px;flex:none}.stb{flex:1;min-width:0;display:grid;gap:9px}.stb p{margin:0}.stc{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.chip2{border-radius:99px;font-weight:600;background:color-mix(in srgb,var(--a) 20%,transparent);border-color:color-mix(in srgb,var(--a) 50%,transparent)}.chip2 i{font-style:normal;font-weight:500;margin-left:8px;color:var(--mut)}.dsf{gap:7px}.dsf input{width:190px}.dsf.add input{border-style:dashed;background:none}.dzw{margin:0 4px}.dzw b{font-size:19px;margin-right:4px}
+@media(max-width:760px){.stp>li{margin-left:0;align-items:flex-start;gap:8px;padding:13px}.stn{font-size:20px;width:34px}.dsf{flex:1 1 100%}.dsf input{flex:1 1 130px;width:auto}.cgo li{grid-template-columns:34px 1fr}.cgo li>button,.cgo li>.okm{grid-column:2;justify-self:start}}
+@media(max-width:760px){.oc{padding:16px 14px}.oc .ocr{display:grid;width:auto;min-width:0;gap:10px}.oc .ocr>li{padding:0;align-items:stretch}.oc .ocr .ocr{padding:10px 0 0 18px}.oc .ocr .ocr::before,.oc .ocr .ocr>li::after{display:none}.oc .ocr .ocr>li::before{right:auto;left:-10px;top:-10px;width:10px;height:42px;border:solid var(--ln)!important;border-width:0 0 2px 2px!important;border-radius:0 0 0 9px}.oc .ocr .ocr>li:not(:last-child)::after{display:block;left:-10px;top:0;bottom:-10px;width:0;height:auto;border:0;border-left:2px solid var(--ln)}.oc .ocn,.oad button,.ocr>.oad button{width:100%;text-align:left}.ocs{padding-left:18px!important}.ocs>li::before,.ocs>li:not(:last-child)::after{left:-10px}.ocs>li::before{width:10px}}
 /* Ghost: what they see */
 .dz{display:grid;gap:14px}.dzs{display:none}.dzg{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:18px;align-items:start}#dzl{display:grid;gap:14px}.dzr{position:sticky;top:16px;display:grid;gap:12px}#dzp{font-size:19px}#dzf{overflow:hidden;margin:auto;background:#0b1228;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 24px 60px #0007}#dzf.phone{border-radius:30px}#dzf iframe{border:0;transform-origin:0 0;display:block}
 .dzo{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--warn);margin-left:4px}
@@ -442,6 +449,7 @@ var IC = {
   users: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/>',
   me: '<rect x="4" y="10.500" width="16" height="10" rx="3"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2"/>',
   out: '<path d="M14 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h7M17 8l4 4-4 4M21 12H10"/>', menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+  back: '<path d="m14.500 6-6 6 6 6"/>',
   fold: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>',
   cal: '<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>',
   ref: '<path d="M20 11a8 8 0 1 0-1.500 6M20 5v6h-6"/>', down: '<path d="m6 9 6 6 6-6"/>', home: '<path d="M4 21V9l8-6 8 6v12M9 21v-7h6v7"/>',
@@ -909,7 +917,7 @@ function menu() {
   }).filter(function (g) { return g[1].length; });
 }
 function named(p) { return (LK().names || {})[p] || ''; }
-function title(p) { return named(p) || (boss() && p === 'users' ? 'Business chart' : PAGES[p]); }
+function title(p) { return named(p) || (boss() && p === 'users' ? 'Companies' : PAGES[p]); }
 function waits(p) {   // the small number beside a page
   var w = S.v.work; return p === 'visits' ? w.confirm.length + w.pushEoi.length + w.pushBooking.length : p === 'chat' ? hAll() : p === 'crm' ? S.c && ready() ? dueCount() : 0 : p === 'lw' ? LW && LW.list ? LW.list.filter(function (r) { return r.day === LW.today && /miss|over/.test(lwState(r).k); }).length : 0 : 0;
 }
@@ -936,7 +944,7 @@ function shell() {
   var bd = BOARD[S.page], crm = !!CRMP[S.page], plain = crm || HP[S.page] || ['users', 'head', 'me', 'look', 'lw', 'chat', 'rc', 'rp', 'see', 'signs'].indexOf(S.page) >= 0;
   $('nav').innerHTML = menu().map(function (g, i) { var c = g[0] || v.none && u.title; return (c ? '<div class="cap"' + (i ? '' : ' style="padding-top:2px"') + '>' + esc(c) + '</div>' : '') + g[1].map(item).join(''); }).join('');
   document.body.classList.toggle('adm', adm); document.body.classList.toggle('crm', crm); document.body.classList.toggle('chatp', S.page === 'chat'); dress(!adm && !crm);
-  $('uini').innerHTML = ava(u.rm || u.id); $('unam').textContent = u.id; $('urol').textContent = boss() ? '' : (u.title || '') + (u.company ? ', ' + u.company : ''); $('bnm').innerHTML = boss() ? '' : '<small>' + hail() + ',</small>' + esc(first(u.id)); document.body.classList.toggle('gho', boss()); ghGo(); hqShow();
+  $('uini').innerHTML = ava(u.rm || u.id); $('unam').textContent = u.id; $('urol').textContent = boss() ? '' : [u.title, u.company].filter(Boolean).join(', '); $('bnm').innerHTML = boss() ? '' : '<small>' + hail() + ',</small>' + esc(first(u.id)); document.body.classList.toggle('gho', boss()); ghGo(); hqShow();
   $('ttl').textContent = named(S.page) ? named(S.page) : S.page === 'crm' && !adm ? 'Hi ' + first(S.peek ? v.rm || u.id : u.id) : S.page === 'score' ? (v.team ? 'Team scorecard' : adm ? v.rm : 'Hi ' + first(S.peek ? v.rm : u.id)) : bd || plain || adm ? title(S.page) : T()[S.page];
   var rd = bd ? S.b && S.b.readAt && 'Numbers read at ' + S.b.readAt : v.callsAt && 'Calls updated ' + v.callsAt, ref = '<button class="ic" id="ref" aria-label="Refresh" title="' + (rd ? rd + '. ' : '') + 'Press to refresh">' + ic('ref') + '</button>';
   $('fil').innerHTML = (u.vt && u.vt.length && S.page !== 'look' && S.page !== 'me' ? dd('team', u.team ? u.team.key : '', [['', 'All my teams']].concat(u.vt.map(function (t) { return [t.key, t.name]; })), 'users', 'Whose team') : '') + (onHead() ? hdFil() : '') + (peek ? '<button id="back" class="go">Back to my view</button>' : '') + (crm ? '<button id="adl" class="go" data-add="1">' + (adm ? 'Add leads' : 'Add a lead') + '</button><button class="ic" id="cref" aria-label="Refresh" title="Refresh">' + ic('ref') + '</button>' : '') + (plain ? '' : (bd && S.page !== 'grow' ? dd('bwho', S.brm, [['', 'Everyone']].concat(v.names.map(function (x) { return [x, first(x)]; })), 'user', 'Whose numbers') : '') + ((adm || peek) && !bd && S.page !== 'lead' ? dd('who', S.rm, (peek ? [] : [['', 'Whole team']]).concat(v.names.map(function (x) { return [x, x]; })), 'user', 'Whose scorecard') : '') +
@@ -956,7 +964,7 @@ function board(fresh, quiet) {
 $('nav').onclick = function (e) {
   var b = e.target.closest('button'); if (!b) return;
   if (!isAdm() && !calm) { var q = b.querySelector('.mj').getBoundingClientRect(); burst(q.left + 18, q.top + 18, 14); fly(moji(b.dataset.p), q.left, q.top); }
-  go(b.dataset.p);
+  if (b.dataset.p === 'users') { S.co = ''; S.zs = ''; S.cf = ''; } go(b.dataset.p);
 };
 function go(p) {
   S.page = p; S.edit = null; S.tedit = null; S.sel = {}; S.more = 60; panel(null); if (p === 'rc' && RC && Date.now() - rcT > 5000) rcLoad(true); if (p === 'rp' && RP && RP.k === 'today') RP = null; if (CRMP[p]) { if (!S.c || !ready() || Date.now() - S.cat > 60000) crmLoad(!!S.c && ready()); if (p === 'rep') S.rp = null; } S.msg = ''; S.proj = S.post = S.list = '';
@@ -2298,36 +2306,41 @@ function adds() { return !S.peek && ['top', 'head', 'manager'].indexOf(lvl()) >=
 function accLoad() { call('apiAccess', [S.token], function (r) { S.acc = r.ok ? r.data : { err: r.error }; if (S.page === 'users') draw(); }); }
 function zMe() { return S.acc.users.filter(function (u) { return u.key === S.acc.me; })[0]; }
 function zKind(n) { return (S.acc.levels.filter(function (l) { return l.n === n; })[0] || {}).kind; }
-/* Who a person of this level can report to. The server checks it again. */
+/* Tiers T0 to T5 are ours and only Ghost sees them. The word people read is the designation, which every company types itself. */
+var TW = { T5: 'Leads the company', T4: 'Leads several units', T3: 'Leads several teams', T2: 'Runs one team', T1: 'Senior, works in a team', T0: 'Entry level, works in a team' }, TEX = { T5: 'MD', T4: 'BH', T3: 'UH', T2: 'AGM', T1: 'Senior RM', T0: 'RM' };
+var TOLD = { T5: ['MD'], T4: ['BH'], T3: ['UH'], T2: ['GM', 'DGM', 'AGM'], T1: ['Senior RM'], T0: ['RM'] };   // for people who wait for a company
+function zCos() { return S.acc.companies || []; }
+function zDes(co) { var c = zCos().filter(function (x) { return x.n === co; })[0]; return c ? c.t : TOLD; }
+/* Who a person of this level can report to, in the same company. The server checks it again. */
 function zUps(level, now) {
-  var A = S.acc, l = A.levels.filter(function (x) { return x.n === level; })[0], U = A.users.filter(function (u) { return u.active && u.key !== S.edit.key && (l.kind === 'rm' ? u.level === 'manager' : u.level === 'head' && u.order < l.order && u.group !== l.group); });
-  if (l.kind === 'rm' && !U.length) return '<select id="uup"><option value="">Add a manager first</option></select>';
-  return '<select id="uup">' + (l.kind === 'rm' || !boss() ? '' : '<option value="">None</option>') + U.map(function (u) { return '<option value="' + esc(u.key) + '"' + (u.key === now ? ' selected' : '') + '>' + esc(u.id) + ', ' + esc(u.title) + ', ' + esc(u.company) + '</option>'; }).join('') + '</select>';
+  var A = S.acc, l = A.levels.filter(function (x) { return x.n === level; })[0], U = A.users.filter(function (u) { return u.active && u.key !== S.edit.key && u.company === S.edit.company && (l.kind === 'rm' ? u.level === 'manager' : u.level === 'head' && u.order < l.order && u.group !== l.group); });
+  if (l.kind === 'rm' && !U.length) return '<select id="uup"><option value="">First add somebody who runs a team</option></select>';
+  return '<select id="uup">' + (l.kind === 'rm' || !boss() ? '' : '<option value="">None</option>') + U.map(function (u) { return '<option value="' + esc(u.key) + '"' + (u.key === now ? ' selected' : '') + '>' + esc(u.id) + (u.title ? ', ' + esc(u.title) : '') + '</option>'; }).join('') + '</select>';
 }
-function zCos() { return ['Zavro'].concat(S.acc.users.map(function (u) { return u.company; })).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); }
-/* the company is asked only for somebody who reports to none; everybody else has the company of the person above */
-function zCoShow() { if ($('ucos')) $('ucos').hidden = !!($('uup') && $('uup').value) || zKind($('uro').value) === 'rm'; }
+function zPick(e) {
+  var me = zMe(), D = zDes(e.company);
+  return '<select id="uro">' + S.acc.levels.filter(function (l) { return l.kind !== 'top' && (boss() || l.kind === 'rm' || l.order > me.order && l.group !== me.group && me.level === 'head'); }).map(function (l) {
+    var L = (D[l.n] || []).slice(); if (e.key && e.t === l.n && L.indexOf(e.title) < 0) L.unshift(e.title); if (!L.length) L = [''];
+    var h = L.map(function (x, i) { return '<option value="' + esc(l.n + '|' + x) + '"' + (e.t === l.n && (e.key ? x === e.title : !i) ? ' selected' : '') + '>' + esc(x || TW[l.n] || l.n) + '</option>'; }).join('');
+    return boss() ? '<optgroup label="' + esc(l.n + ': ' + (TW[l.n] || '')) + '">' + h + '</optgroup>' : h;
+  }).join('') + '</select>';
+}
 function zForm(e) {
-  var A = S.acc, top = e.level === 'top', k = top ? 'top' : zKind(e.title);
-  return '<section class="g"><h2>' + (e.key ? 'Edit ' + esc(e.id) : 'Add an employee') + '</h2><form class="u" id="uf"><label>' + (e.key ? 'Name' : 'Name, as in ATS') + '<input id="uid" maxlength="60" value="' + esc(e.id) + '"></label>' + (e.key ? '' : '<label>ATS user ID<input id="uky" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Paste it from ATS"></label>') + (e.key && !top && boss() ? '<label>Name in ATS<input id="uats" maxlength="60" value="' + esc(e.ats || '') + '"></label>' : '') +
-    (top ? '' : '<label>Level<select id="uro">' + A.levels.filter(function (l) { return l.kind !== 'top' && (boss() || l.kind === 'rm' || l.order > zMe().order && l.group !== zMe().group && zMe().level === 'head'); }).map(function (l) { return '<option' + (l.n === e.title ? ' selected' : '') + '>' + esc(l.n) + '</option>'; }).join('') + '</select></label><label>Reports to<span id="uups">' + zUps(e.title, e.up) + '</span></label><label id="urms"' + (k === 'rm' ? '' : ' hidden') + '>Name in the ATS numbers (empty if the same)<input id="urm" maxlength="60" list="urml" value="' + esc(e.rm && e.rm !== e.id ? e.rm : '') + '"><datalist id="urml">' + A.rms.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist></label>') +
-    (top || !boss() ? '' : '<label id="ucos"' + (e.up ? ' hidden' : '') + '>Company<input id="uco" maxlength="40" list="ucol" value="' + esc(e.company || 'Zavro') + '"><datalist id="ucol">' + zCos().map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist></label>') +
+  var A = S.acc, top = e.level === 'top'; if (!top && !zKind(e.t)) e = Object.assign({}, e, { t: A.levels[A.levels.length - 1].n }); var k = top ? 'top' : zKind(e.t);
+  return '<section class="g"><h2>' + (e.key ? 'Edit ' + esc(e.id) : 'Add an employee') + '</h2>' + (!e.key && boss() ? '<p class="mut">In ' + esc(e.company) + '</p>' : '') + '<form class="u" id="uf"><label>' + (e.key ? 'Name' : 'Name, as in ATS') + '<input id="uid" maxlength="60" value="' + esc(e.id) + '"></label>' + (e.key ? '' : '<label>ATS user ID<input id="uky" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Paste it from ATS"></label>') + (e.key && !top && boss() ? '<label>Name in ATS<input id="uats" maxlength="60" value="' + esc(e.ats || '') + '"></label>' : '') +
+    (top ? '' : '<label>Designation' + zPick(e) + '</label><label>Reports to<span id="uups">' + zUps(e.t, e.up) + '</span></label><label id="urms"' + (k === 'rm' ? '' : ' hidden') + '>Name in the ATS numbers (empty if the same)<input id="urm" maxlength="60" list="urml" value="' + esc(e.rm && e.rm !== e.id ? e.rm : '') + '"><datalist id="urml">' + A.rms.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist></label>') +
     (boss() ? '<label>' + (e.key ? 'New PIN (leave empty to keep)' : 'PIN (leave empty for the starting PIN)') + '<input id="upi" inputmode="numeric" maxlength="4" autocomplete="off"></label>' : e.key ? '' : '<p class="mut">They sign in the first time with the starting PIN, and then choose their own name and PIN.</p>') + (top ? '' : '<label class="chk"><input type="checkbox" id="uac"' + (e.active ? ' checked' : '') + '>Can sign in</label>') +
     '<div class="bar"><button class="go">Save</button><button type="button" id="ucx">Cancel</button></div></form>' + (e.key && boss() ? '<div class="bar" style="margin-top:16px"><span style="--z:64px">' + ava(e.rm || e.id) + '</span>' + photoBtn(e.key, e.rm || e.id) + '</div>' : '') + '<p class="err" id="um" role="alert"></p></section>';
 }
-function zLevelForm() {
-  var L = S.acc.levels;
-  return '<section class="g"><h2>Add a level</h2><form class="u" id="lf"><label>Name<input id="lvn" maxlength="30" placeholder="For example Senior UH"></label><label>Group (empty if it is its own)<input id="lvg" maxlength="30" list="lvgl"><datalist id="lvgl">' + L.map(function (l) { return l.group; }).filter(function (x, i, a) { return a.indexOf(x) === i && x !== 'Ghost' && x !== 'Zavro'; }).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist></label><label>Comes just below<select id="lvu">' + L.map(function (l) { return '<option>' + esc(l.n) + '</option>'; }).join('') + '</select></label><label>Works as<select id="lvk"><option value="Head">Head: has teams under them</option><option value="Manager">Manager: runs one team</option><option value="RM" selected>RM: works in a team</option></select></label><div class="bar"><button class="go">Add the level</button><button type="button" id="ucx">Cancel</button></div></form><p class="err" id="lvm" role="alert"></p></section>';
-}
 function zCard(u) {
   var A = S.acc, up = A.users.filter(function (x) { return x.key === u.up; })[0];
-  return '<article class="g ' + (u.active ? '' : 'off') + '"><header>' + ava(u.rm || u.id) + '<div><h3>' + esc(u.id) + '</h3><p class="mut">' + (up ? 'Reports to ' + esc(up.id) + '. ' : '') + (u.active ? 'Last sign-in ' + esc(u.last || 'never') : 'Cannot sign in') + (u.ats && u.ats !== u.id ? '<br>Name in ATS: ' + esc(u.ats) : '') + '</p></div><span class="lv ' + u.level + '">' + esc(u.title) + '</span></header>' +
+  return '<article class="g ' + (u.active ? '' : 'off') + '"><header>' + ava(u.rm || u.id) + '<div><h3>' + esc(u.id) + '</h3><p class="mut">' + (up ? 'Reports to ' + esc(up.id) + '. ' : '') + (u.active ? 'Last sign-in ' + esc(u.last || 'never') : 'Cannot sign in') + (u.ats && u.ats !== u.id ? '<br>Name in ATS: ' + esc(u.ats) : '') + '</p></div>' + (u.title ? '<span class="lv ' + u.level + '">' + esc(u.title) + '</span>' : '') + '</header>' +
     (u.key === A.me ? '' : '<button data-ed="' + esc(u.key) + '">Edit</button>') + '</article>';
 }
 /* One manager with their RMs, or one head with everybody below. Each has its own sheet and link. */
 function zGroup(u) {
   var A = S.acc, kids = A.users.filter(function (x) { return x.up === u.key; }).sort(zSort), sh = A.sheets.filter(function (x) { return x.key === u.key && x.kind === (u.level === 'head' ? 'Head' : 'Team'); })[0];
-  return '<div class="zt"><div><h2>' + (u.level === 'head' ? esc(u.id) + ', ' + esc(u.title) : 'Team ' + esc(u.id)) + '</h2><p class="mut">' + (sh ? (sh.code && window.PAGE_URL ? 'Link: ' + esc(window.PAGE_URL.replace(/^https?:\/\//, '') + sh.code) : '') : 'No sheet yet') + '</p></div>' +
+  return '<div class="zt"><div><h2>' + (u.level === 'head' ? esc(u.id) + (u.title ? ', ' + esc(u.title) : '') : 'Team ' + esc(u.id)) + '</h2><p class="mut">' + (sh ? (sh.code && window.PAGE_URL ? 'Link: ' + esc(window.PAGE_URL.replace(/^https?:\/\//, '') + sh.code) : '') : 'No sheet yet') + '</p></div>' +
     (sh ? '<button type="button" data-cp="' + esc(sh.code) + '">Copy their link</button>' : '<button type="button" class="go" data-mk="' + esc(u.key) + '">Make their sheet</button>') + (u.level === 'manager' && A.add ? '<button type="button" data-up="' + esc(u.key) + '">Add to this team</button>' : '') + '</div>' +
     (u.level === 'manager' ? '<div class="acc">' + [u].concat(kids).map(zCard).join('') + '</div>' : '<div class="acc">' + zCard(u) + '</div><div class="zn">' + (kids.length ? kids.map(zGroup).join('') : '<p class="mut">Nobody reports to ' + esc(u.id) + ' yet.</p>') + '</div>');
 }
@@ -2352,32 +2365,82 @@ PG.users = function () {
   if (!boss()) return (S.edit ? zForm(S.edit) : '') + '<section><div class="bar sp" style="margin:4px 4px 12px"><div><h2>Your people</h2><p class="mut">' + (A.add ? 'Add the people who report to you' + (lvl() === 'head' || zMe().level === 'head' ? ' or to your managers' : '') + '. Their first sign-in asks for their own name and PIN.' : 'Ghost adds new people. Here you can change those who report to you.') + '</p></div>' + (A.add ? '<button id="addu" class="go">Add a member</button>' : '') + '</div><p class="okm" role="status">' + esc(S.msg || '') + '</p>' + zGroup(zMe()) + '</section>';
   return zChart();
 };
-/* ---------- Ghost: the business as a chart. Tap somebody to change them in the panel beside it ---------- */
+/* ---------- Ghost: the companies we work for. Open one to see its people as a chart, or its designations in the tiers T5 to T0 ---------- */
+function zN(x, w, ws) { return x + ' ' + (x === 1 ? w : ws || w + 's'); }
+function zIn(co) { return S.acc.users.filter(function (u) { return u.level !== 'top' && u.company === co; }).sort(zSort); }
 function zChart() {
-  ghCity();
-  var A = S.acc, U = A.users.slice().sort(zSort), P = U.filter(function (u) { return u.level !== 'top'; }), on = P.filter(function (u) { return u.active; }), lost = P.filter(function (u) { return !u.level || u.level === 'rm' && !u.place; }), N = function (k) { return on.filter(function (u) { return u.level === k; }).length; }, s = function (x, w) { return x + ' ' + w + (x === 1 ? '' : 's'); };
-  var sel = U.filter(function (u) { return u.key === S.zs; })[0], side = S.edit ? zForm(S.edit) : S.ladd ? zLevelForm() : sel ? zPerson(sel) : '';
-  var card = function (u) { return '<button type="button" class="ocn ' + (u.level || '') + (u.active ? '' : ' off') + '" data-zs="' + esc(u.key) + '" aria-pressed="' + (S.zs === u.key) + '"><span class="oca">' + ava(u.rm || u.id) + '</span><b>' + esc(u.id) + '</b><small>' + esc(u.title || 'No level') + (u.active ? '' : ', switched off') + '</small></button>'; };
-  var add = function (u, kind, t) { var l = A.levels.filter(function (l) { return l.kind === kind; }).pop(); return l ? '<li class="oad"><button type="button" data-up="' + esc(u.key) + '" data-lv="' + esc(l.n) + '">' + t + '</button></li>' : ''; };
-  var tree = function (u) {
-    var K = P.filter(function (x) { return x.up === u.key && x.key !== u.key; });
-    return '<li>' + card(u) + (u.level === 'rm' ? '' : '<ul class="' + (u.level === 'manager' ? 'ocs' : 'ocr') + '">' + K.map(tree).join('') + (u.level === 'manager' ? add(u, 'rm', 'Add an RM') : add(u, 'manager', 'Add a manager')) + '</ul>') + '</li>';
-  };
-  var h = '<div class="bar sp och"><div><h2>' + s(N('head'), 'head') + ', ' + s(N('manager'), 'manager') + ', ' + s(N('rm'), 'RM') + '</h2><p class="mut">Tap a person to change them, move them or choose what they can open.</p></div><button id="addu" class="go">Add an employee</button></div><p class="okm" role="status">' + esc(S.msg || '') + '</p>' +
-    zCos().map(function (co) { var L = P.filter(function (u) { return u.company === co && !u.up && (u.level === 'head' || u.level === 'manager'); }), c = on.filter(function (u) { return u.company === co; }).length; return L.length ? '<div class="g oc" tabindex="0" role="group" aria-label="' + esc(co) + '"><ul class="ocr ocz"><li><div class="ocn co"><b>' + esc(co) + '</b><small>' + (c === 1 ? '1 person' : c + ' people') + '</small></div><ul class="ocr">' + L.map(tree).join('') + '</ul></li></ul></div>' : ''; }).join('');
-  if (lost.length) h += '<section class="g"><h2>Not placed yet</h2><p class="mut">Pick a level and a manager for them. Until then they see no team.</p><div class="ocl">' + lost.map(card).join('') + '</div></section>';
-  h += '<section class="g"><div class="bar sp"><div><h2>Levels</h2><p class="mut">Highest first. Every level can have its own look.</p></div><button id="addl">Add a level</button></div><ol class="olv">' + A.levels.filter(function (l) { return l.kind !== 'top'; }).map(function (l) {
-    var c = on.filter(function (u) { return u.title === l.n; }).length, f = A.lists[l.kind].filter(function (x) { return l.on[x[0]]; }).length;
-    return '<li><span class="lv ' + l.kind + '">' + esc(l.n) + '</span><span>' + { head: 'Sees the teams under them together', manager: 'Runs one team', rm: 'Works in a team' }[l.kind] + '<br><small class="mut">' + (c === 1 ? '1 person' : c + ' people') + ', ' + f + ' of ' + A.lists[l.kind].length + ' switches on' + (l.look && l.look.theme ? ', theme ' + THEMES[l.look.theme].n : '') + '</small></span><button type="button" data-dz="open" data-v="' + esc(l.n) + '">What they see</button></li>';
-  }).join('') + '</ol></section>';
+  ghCity(); var co = S.co; if (co && co !== HOME_ && !zCos().some(function (c) { return c.n === co; })) co = S.co = '';
+  return co ? zOne(co) : zAll();
+}
+var HOME_ = 'Zavro';   // we make the site; people with this name wait for a company
+function zNameForm(was) { return '<form class="cof" id="cof"><label>Name of the company<input id="con" maxlength="40" autocomplete="off" value="' + esc(was) + '"></label><button class="go">' + (was ? 'Save the name' : 'Create') + '</button><button type="button" data-co="shut">Cancel</button><p class="err" id="com" role="alert"></p></form>'; }
+function zMove(co) {
+  var n = zIn(HOME_).length, L = co ? [{ n: co }] : zCos(); if (!n || !L.length) return '';
+  return (L.length > 1 ? '<select id="cmv" aria-label="Company">' + L.map(function (c) { return '<option>' + esc(c.n) + '</option>'; }).join('') + '</select>' : '') + '<button type="button" class="go" data-co="move" data-v="' + (L.length > 1 ? '' : esc(L[0].n)) + '">Move ' + (n === 1 ? 'this person' : 'all ' + n) + ' into ' + (L.length > 1 ? 'it' : esc(L[0].n)) + '</button>';
+}
+function zAll() {
+  var C = zCos(), W = zIn(HOME_);
+  return '<div class="ocm"><div class="bar sp och"><div><h2>' + (C.length ? zN(C.length, 'company', 'companies') : 'No company yet') + '</h2><p class="mut">' + (C.length ? 'Open a company to add its employees and designations.' : 'Create the first company, then add its employees inside it.') + '</p></div>' + (S.cf === 'new' ? '' : '<button type="button" class="go" data-co="new">Create a company</button>') + '</div><p class="okm" role="status">' + esc(S.msg || '') + '</p>' +
+    (S.cf === 'new' ? '<section class="g">' + zNameForm('') + '</section>' : '') +
+    (C.length ? '<div class="cos">' + C.map(function (c) {
+      var P = zIn(c.n), T = P.filter(function (u) { return u.level === 'manager'; }).length;
+      return '<button type="button" class="g coc" data-co="open" data-v="' + esc(c.n) + '"><b>' + esc(c.n) + '</b><small>' + zN(P.length, 'person', 'people') + ', ' + zN(T, 'team') + '</small><span class="cof2">' + P.slice(0, 6).map(function (u) { return ava(u.rm || u.id); }).join('') + (P.length > 6 ? '<i>+' + (P.length - 6) + '</i>' : '') + '</span><span class="cts">' + Object.keys(TW).map(function (t) { var n = P.filter(function (u) { return u.t === t; }).length; return '<span class="' + (n ? 'on' : '') + '"><em>' + t + '</em>' + n + '</span>'; }).join('') + '</span></button>';
+    }).join('') + '</div>' : '') +
+    (W.length ? '<section class="g"><div class="bar sp"><div><h2>' + (W.length === 1 ? '1 person waits' : W.length + ' people wait') + ' for a company</h2><p class="mut">' + (C.length ? 'Moving them keeps their sign-in, their team, their link and their sheets.' : 'They can sign in and work as before. Create the company, then move them in with one tap.') + '</p></div><div class="bar">' + zMove('') + '<button type="button" data-co="open" data-v="' + HOME_ + '">See them</button></div></div></section>' : '') + '</div>';
+}
+function zOne(co) {
+  var A = S.acc, wait = co === HOME_, P = zIn(co), D = zDes(co), des = !wait && S.cv === 'des', sel = P.filter(function (u) { return u.key === S.zs; })[0], side = des ? '' : S.edit ? zForm(S.edit) : sel ? zPerson(sel) : '', none = !Object.keys(D).some(function (t) { return D[t].length; });
+  var h = '<div class="och"><button type="button" class="cbk" data-co="back">' + ic('back') + 'All companies</button>' + (S.cf === 'ren' && !wait ? zNameForm(co) : '<div class="bar sp"><div><h2 class="cnm">' + (wait ? 'Waiting for a company' : esc(co)) + '</h2><p class="mut">' + (wait ? 'You can already change them here. They keep everything when they move into a company.' : zN(P.length, 'person', 'people') + ', ' + zN(P.filter(function (u) { return u.level === 'manager'; }).length, 'team')) + '</p></div>' + (wait ? '<div class="bar">' + zMove('') + '</div>' : '<button type="button" data-co="ren">Rename</button>') + '</div>') + '</div>' +
+    (wait ? '' : '<div class="bar sp"><div class="seg2">' + [['ppl', 'Employees'], ['des', 'Designations']].map(function (x) { return '<button type="button" data-co="view" data-v="' + x[0] + '" aria-pressed="' + ((des ? 'des' : 'ppl') === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' + (des ? '' : '<button id="addu" class="go">Add an employee</button>') + '</div>') + '<p class="okm" role="status">' + esc(S.msg || '') + '</p>' + (des ? zSteps(co, P, D) : zTree(co, P, wait, none));
   return '<div class="ocw' + (side ? ' open' : '') + '"><div class="ocm">' + h + '</div>' + (side ? '<aside class="ocp" aria-label="Details">' + side + '</aside>' : '') + '</div>';
 }
+/* The people as a chart. Tap somebody to change them in the panel beside it */
+function zTree(co, P, wait, none) {
+  if (!P.length) return '<section class="g"><h2>Nobody is in ' + esc(co) + ' yet</h2><ol class="cgo"><li><div><b>Type the designations</b><p class="mut">The words this company uses, each on its level.</p></div>' + (none ? '<button type="button" data-co="view" data-v="des">Add designations</button>' : '<span class="okm">Done</span>') + '</li><li><div><b>Add the employees</b><p class="mut">Start with the person at the top. That person reports to None.</p></div><button type="button" data-first="1">Add the first employee</button></li></ol>' + (zIn(HOME_).length ? '<div class="bar cgm"><p class="mut">Or bring in the people who wait for a company. Their designations come along.</p>' + zMove(co) + '</div>' : '') + '</section>';
+  var on = P.filter(function (u) { return u.active; }), lost = P.filter(function (u) { return !u.level || u.level === 'rm' && !u.place; });
+  var card = function (u) { return '<button type="button" class="ocn ' + (u.level || '') + (u.active ? '' : ' off') + '" data-zs="' + esc(u.key) + '" aria-pressed="' + (S.zs === u.key) + '"><span class="oca">' + ava(u.rm || u.id) + '</span><b>' + esc(u.id) + '</b><small>' + (u.t ? '<i class="tt">' + esc(u.t) + '</i> ' : '') + esc(u.title || (u.t ? 'No designation' : 'No level')) + (u.active ? '' : ', switched off') + '</small></button>'; };
+  var add = function (u, t, w) { return wait ? '' : '<li class="oad"><button type="button" data-up="' + esc(u.key) + '" data-lv="' + t + '">' + w + '</button></li>'; };
+  var tree = function (u) {
+    var K = P.filter(function (x) { return x.up === u.key && x.key !== u.key; }), man = u.level === 'manager', k = u.level === 'rm' ? '' : K.map(tree).join('') + (man ? add(u, 'T0', 'Add to this team') : add(u, 'T2', 'Add below'));
+    return '<li>' + card(u) + (k ? '<ul class="' + (man ? 'ocs' : 'ocr') + '">' + k + '</ul>' : '') + '</li>';
+  };
+  var L = P.filter(function (u) { return !u.up && (u.level === 'head' || u.level === 'manager'); });
+  return (none && !wait ? '<section class="g"><div class="bar sp"><p>No designations are typed for this company yet.</p><button type="button" data-co="view" data-v="des">Add designations</button></div></section>' : '') +
+    (L.length ? '<div class="g oc" tabindex="0" role="group" aria-label="' + esc(wait ? 'Waiting for a company' : co) + '"><ul class="ocr ocz"><li><div class="ocn co"><b>' + (wait ? 'No company yet' : esc(co)) + '</b><small>' + zN(on.length, 'person', 'people') + '</small></div><ul class="ocr">' + L.map(tree).join('') + '</ul></li></ul></div>' : '') +
+    (lost.length ? '<section class="g"><h2>Not placed yet</h2><p class="mut">Pick a designation and who they report to. Until then they see no team.</p><div class="ocl">' + lost.map(card).join('') + '</div></section>' : '');
+}
+/* The designations as steps, the top of the company first. Only Ghost sees the tiers */
+function zSteps(co, P, D) {
+  return '<section class="g"><h2>Designations in ' + esc(co) + '</h2><p class="mut">Type the words this company uses and put each on its level. Only you see T0 to T5. The employees see their designation.</p><p class="err" id="com" role="alert"></p><ol class="stp">' + Object.keys(TW).map(function (t, i) {
+    var n = P.filter(function (u) { return u.t === t; }).length;
+    return '<li style="--i:' + i + '"><span class="stn">' + t + '</span><div class="stb"><p><b>' + TW[t] + '</b> <small class="mut">' + (n ? zN(n, 'person', 'people') : 'Nobody yet') + '</small></p><div class="stc">' + D[t].map(function (x) {
+      var c = P.filter(function (u) { return u.t === t && u.title === x; }).length;
+      return S.dt === t + '|' + x ? '<form class="dsf" data-t="' + t + '" data-n="' + esc(x) + '"><input maxlength="30" aria-label="New word for ' + esc(x) + '" value="' + esc(x) + '"><button class="go">Save</button>' + (c ? '' : '<button type="button" data-co="desx" data-t="' + t + '" data-v="' + esc(x) + '">Remove</button>') + '<button type="button" data-co="shut">Cancel</button></form>' : '<button type="button" class="chip2" data-co="des" data-v="' + esc(t + '|' + x) + '" aria-label="Change ' + esc(x) + ', ' + zN(c, 'person', 'people') + '">' + esc(x) + (c ? '<i>' + c + '</i>' : '') + '</button>';
+    }).join('') + '<form class="dsf add" data-t="' + t + '" data-n=""><input maxlength="30" autocomplete="off" aria-label="New designation on ' + t + '" placeholder="Such as ' + TEX[t] + '"><button>Add</button></form></div></div></li>';
+  }).join('') + '</ol></section>';
+}
+function coDo(f, b, msg, ok) {
+  if (b) b.disabled = true;
+  call('apiCompany', [S.token, f], function (r) {
+    if (!r.ok) { if (b) b.disabled = false; if ($('com')) $('com').textContent = r.error; else tell('Not changed', r.error); return; }
+    S.acc = r.data; S.msg = msg; S.cf = S.dt = ''; if (ok) ok(); draw();
+    if (f.act === 'des' && !f.name) { var q = document.querySelector('.dsf.add[data-t=' + f.t + '] input'); if (q) q.focus(); }
+  });
+}
+function coClick(b) {
+  var w = b.dataset.co, v = b.dataset.v;
+  if (w === 'move') { var to = v || $('cmv').value; coDo({ act: 'move', n: to }, b, 'Everybody is in ' + to + ' now. They sign in as before.', function () { S.co = to; S.cv = 'ppl'; S.zs = ''; S.edit = null; }); return; }
+  if (w === 'desx') { coDo({ act: 'des', n: S.co, t: b.dataset.t, name: v }, b, v + ' is removed.'); return; }
+  S.msg = ''; S.edit = null; S.zs = ''; S.cf = S.dt = '';
+  if (w === 'open') { S.co = v; S.cv = 'ppl'; } if (w === 'back') S.co = ''; if (w === 'new' || w === 'ren') S.cf = w; if (w === 'view') S.cv = v; if (w === 'des') S.dt = v;
+  draw(); if (w === 'open' || w === 'back') scrollTo(0, 0); var q = w === 'des' ? document.querySelector('.dsf:not(.add) input') : S.cf && $('con'); if (q) { q.focus(); q.select(); }
+}
 function zPerson(u) {
-  var A = S.acc, L = A.lists[u.level] || [], lv = A.levels.filter(function (l) { return l.n === u.title; })[0], up = A.users.filter(function (x) { return x.key === u.up; })[0], sh = A.sheets.filter(function (x) { return x.key === u.key && x.kind === (u.level === 'head' ? 'Head' : 'Team'); })[0];
-  return '<section class="g"><header class="bar"><span style="--z:56px">' + ava(u.rm || u.id) + '</span><div style="flex:1"><h2>' + esc(u.id) + '</h2><p class="mut">' + esc(u.title || 'No level yet') + ', ' + esc(u.company) + '</p></div><button type="button" class="ic" data-zs="' + esc(u.key) + '" aria-label="Close">' + ic('x') + '</button></header>' +
+  var A = S.acc, L = A.lists[u.level] || [], lv = A.levels.filter(function (l) { return l.n === u.t; })[0], up = A.users.filter(function (x) { return x.key === u.up; })[0], sh = A.sheets.filter(function (x) { return x.key === u.key && x.kind === (u.level === 'head' ? 'Head' : 'Team'); })[0];
+  return '<section class="g"><header class="bar"><span style="--z:56px">' + ava(u.rm || u.id) + '</span><div style="flex:1"><h2>' + esc(u.id) + '</h2><p class="mut">' + (u.t ? '<i class="tt">' + esc(u.t) + '</i> ' : '') + esc(u.title || 'No designation yet') + '</p></div><button type="button" class="ic" data-zs="' + esc(u.key) + '" aria-label="Close">' + ic('x') + '</button></header>' +
     '<dl class="ocd"><dt>Reports to</dt><dd>' + esc(up ? up.id : 'None') + '</dd><dt>Last sign-in</dt><dd>' + (u.active ? esc(u.last || 'Never') : 'Cannot sign in') + '</dd>' + (u.ats && u.ats !== u.id ? '<dt>Name in ATS</dt><dd>' + esc(u.ats) + '</dd>' : '') + (sh && sh.code && window.PAGE_URL ? '<dt>Sign-in link</dt><dd>' + esc(window.PAGE_URL.replace(/^https?:\/\//, '') + sh.code) + '</dd>' : '') + '</dl>' +
-    '<div class="bar"><button class="go" data-ed="' + esc(u.key) + '">Edit</button>' + (lv ? '<button type="button" data-dz="open" data-v="' + esc(u.title) + '">What a ' + esc(u.title) + ' sees</button>' : '') + (sh ? '<button type="button" data-cp="' + esc(sh.code) + '">Copy their link</button><a target="_blank" rel="noopener" href="' + esc(sh.url) + '">Open the sheet</a>' : u.level === 'head' || u.level === 'manager' ? '<button type="button" data-mk="' + esc(u.key) + '">Make their sheet</button>' : '') + '</div>' +
-    (L.length ? '<h3>Only for ' + esc(first(u.id)) + '</h3><p class="mut">What is off for the level stays off here.</p><div class="sws">' + L.map(function (f) { var off = lv && !lv.on[f[0]]; return '<label><span>' + f[1] + (off ? ' <small class="mut">off for ' + esc(u.title) + '</small>' : '') + '</span><button class="sw" role="switch" data-acc="' + esc(u.key) + '" data-f="' + f[0] + '" aria-checked="' + !!u.can[f[0]] + '" aria-label="' + f[1] + ' for ' + esc(u.id) + '"' + (u.active && !off ? '' : ' disabled') + '><i></i></button></label>'; }).join('') + '</div>' : '') + '</section>';
+    '<div class="bar"><button class="go" data-ed="' + esc(u.key) + '">Edit</button>' + (lv ? '<button type="button" data-dz="open" data-v="' + esc(u.t) + '">What ' + esc(u.t) + ' sees</button>' : '') + (sh ? '<button type="button" data-cp="' + esc(sh.code) + '">Copy their link</button><a target="_blank" rel="noopener" href="' + esc(sh.url) + '">Open the sheet</a>' : u.level === 'head' || u.level === 'manager' ? '<button type="button" data-mk="' + esc(u.key) + '">Make their sheet</button>' : '') + '</div>' +
+    (L.length ? '<h3>Only for ' + esc(first(u.id)) + '</h3><p class="mut">What is off for the level stays off here.</p><div class="sws">' + L.map(function (f) { var off = lv && !lv.on[f[0]]; return '<label><span>' + f[1] + (off ? ' <small class="mut">off for ' + esc(u.t) + '</small>' : '') + '</span><button class="sw" role="switch" data-acc="' + esc(u.key) + '" data-f="' + f[0] + '" aria-checked="' + !!u.can[f[0]] + '" aria-label="' + f[1] + ' for ' + esc(u.id) + '"' + (u.active && !off ? '' : ' disabled') + '><i></i></button></label>'; }).join('') + '</div>' : '') + '</section>';
 }
 PG.signs = function () {
   var A = S.acc; if (!A || A.err) return PG.users();
@@ -2417,8 +2480,10 @@ function dzSw(what, v, on, t, off) { return '<button type="button" class="sw" ro
 function dzShow(page) {
   if (!S.dzm || !$('dzf') || !S.dzw || !S.dzw.zpv) return; var l = dzLv(), d = dzD(), can = {};
   Object.keys(S.acc.lists).forEach(function (k) { S.acc.lists[k].forEach(function (x) { can[x[0]] = 0; }); }); Object.keys(d.on).forEach(function (k) { can[k] = d.on[k] ? 1 : 0; });
-  S.dzw.zpv(S.dzm, { kind: l.kind, title: l.n, can: can, look: JSON.parse(JSON.stringify(d.look)) }, page || '');
+  S.dzw.zpv(S.dzm, { kind: l.kind, title: dzDes(l.n)[0] || '', can: can, look: JSON.parse(JSON.stringify(d.look)) }, page || '');
 }
+/* the designations people on this level have, most used first */
+function dzDes(t) { var c = {}; S.acc.users.forEach(function (u) { if (u.t === t && u.title) c[u.title] = (c[u.title] || 0) + 1; }); return Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }); }
 function dzFit() {
   var b = $('dzf'); if (!b) return; var W = S.dz.size === 'phone' ? 390 : 1280, H = 780, f = b.firstChild, room = Math.max(400, innerHeight - (small.matches ? 330 : 270)), z = Math.min(1, b.parentNode.clientWidth / W);
   if (S.dz.size === 'phone') z = Math.min(z, room / H); else H = Math.max(H, room / z);
@@ -2435,12 +2500,12 @@ function dzDraw() {
     return '<li data-x="' + p + '" class="' + (dzOpen(p) ? '' : 'off') + '">' + sw('page', p, dzOpen(p), PAGES[p] + ' in the menu', FIX[p] || c || p === 'look' && k.theme && k.lock) + '<input data-dzn="' + p + '" maxlength="24" value="' + esc(k.names[p] || '') + '" placeholder="' + esc(PAGES[p]) + '" aria-label="Name of ' + esc(PAGES[p]) + '"><button type="button" class="ic" data-dz="up" data-v="' + p + '" aria-label="Move ' + esc(PAGES[p]) + ' up"' + (i ? '' : ' disabled') + '>' + ic('up') + '</button><button type="button" class="ic" data-dz="dn" data-v="' + p + '" aria-label="Move ' + esc(PAGES[p]) + ' down"' + (i < L.length - 1 ? '' : ' disabled') + '>' + ic('down') + '</button><div class="dzx"></div></li>';
   };
   var homes = [].concat.apply([], G.map(function (g) { return sorted(g[1], k.order); })).filter(function (p) { return dzOpen(p) && p !== 'me' && p !== 'look' && p !== 'users'; }), extra = A.lists[l.kind].filter(function (x) { return DZ_[x[0]]; });
-  $('dzl').innerHTML = '<section class="g"><h2>Theme</h2><div class="dzh" role="radiogroup" aria-label="Theme">' + [''].concat(Object.keys(THEMES)).map(function (t) { return '<button type="button" role="radio" data-dz="theme" data-v="' + t + '" aria-checked="' + ((k.theme || '') === t) + '"' + (t ? ' data-theme="' + t + '"' : '') + '><i></i><i></i><i></i><b>' + (t ? THEMES[t].n : 'Their own choice') + '</b></button>'; }).join('') + '</div>' +
+  $('dzl').innerHTML = '<p class="dzw"><b>' + esc(l.n) + '</b> ' + (TW[l.n] || '') + (dzDes(l.n).length ? '<br><small class="mut">' + esc(dzDes(l.n).join(', ')) + '</small>' : '') + '</p><section class="g"><h2>Theme</h2><div class="dzh" role="radiogroup" aria-label="Theme">' + [''].concat(Object.keys(THEMES)).map(function (t) { return '<button type="button" role="radio" data-dz="theme" data-v="' + t + '" aria-checked="' + ((k.theme || '') === t) + '"' + (t ? ' data-theme="' + t + '"' : '') + '><i></i><i></i><i></i><b>' + (t ? THEMES[t].n : 'Their own choice') + '</b></button>'; }).join('') + '</div>' +
     (k.theme ? '<div class="sws"><label><span>They can change it themselves<br><small class="mut">' + (k.lock ? 'Locked. The page Themes is gone from their menu.' : 'Everyone switches once, then they are free to pick.') + '</small></span>' + sw('lock', '', !k.lock, 'They can change the theme themselves') + '</label></div>' : '') + '</section>' +
     '<section class="g"><h2>Menu and pages</h2><p class="mut">Switch a page off, type a new name over the old one, or move it. Tap a name to open that page in the preview and choose its parts.</p><label class="dzq">Opens first<select data-dzc="home"><option value="">As usual</option>' + homes.map(function (p) { return '<option value="' + p + '"' + (k.home === p ? ' selected' : '') + '>' + esc(k.names[p] || PAGES[p]) + '</option>'; }).join('') + '</select></label>' +
-    G.map(function (g) { return '<div class="dzc"><h3>' + (g[0] || 'Main pages') + '</h3>' + (g[0] === 'CRM' ? sw('on', 'crm', d.on.crm, 'The whole CRM') : '') + '</div><ul class="dzm">' + sorted(g[1], k.order).map(row).join('') + '</ul>'; }).join('') + (l.kind === 'rm' ? '<p class="mut">CRM and Team chat also need the switch of each RM, on the business chart.</p>' : '') + '</section>' +
+    G.map(function (g) { return '<div class="dzc"><h3>' + (g[0] || 'Main pages') + '</h3>' + (g[0] === 'CRM' ? sw('on', 'crm', d.on.crm, 'The whole CRM') : '') + '</div><ul class="dzm">' + sorted(g[1], k.order).map(row).join('') + '</ul>'; }).join('') + (l.kind === 'rm' ? '<p class="mut">CRM and Team chat also need the switch of each person, under Companies.</p>' : '') + '</section>' +
     (extra.length ? '<section class="g"><h2>What they may see and do</h2><div class="sws">' + extra.map(function (x) { return '<label><span>' + DZ_[x[0]] + '</span>' + sw('on', x[0], d.on[x[0]], DZ_[x[0]]) + '</label>'; }).join('') + '</div></section>' : '');
-  var same_ = A.levels.filter(function (x) { return x.kind === l.kind && x.n !== l.n; }), to = [l.n].concat(same_.filter(function (x) { return d.also[x.n]; }).map(function (x) { return x.n; })), n0 = A.users.filter(function (u) { return u.active && to.indexOf(u.title) >= 0; }).length, dirty = dzTxt(d) !== d.live;
+  var same_ = A.levels.filter(function (x) { return x.kind === l.kind && x.n !== l.n; }), to = [l.n].concat(same_.filter(function (x) { return d.also[x.n]; }).map(function (x) { return x.n; })), n0 = A.users.filter(function (u) { return u.active && to.indexOf(u.t) >= 0; }).length, dirty = dzTxt(d) !== d.live;
   var send = dirty || to.length > 1 && to.some(function (x) { return dzTxt(dzD(x)) !== dzTxt(d); }), own = dzTxt({ on: {}, look: k }) !== dzTxt({ on: {}, look: { names: {}, hide: {}, parts: {}, order: [] } });
   $('dzb').className = 'g' + (send ? ' send' : ''); $('dzb').innerHTML = '<div role="status"><b>' + (send ? 'Not published yet' : Z.msg || 'This is live now') + '</b><p class="mut">' + (send ? (n0 === 1 ? '1 person gets' : n0 + ' people get') + ' it, on open pages within a few minutes.' : 'Change something and it shows in the preview first.') + '</p></div>' + (same_.length ? '<div class="dza">' + same_.map(function (x) { return '<label class="chk"><input type="checkbox" data-dzc="also" value="' + esc(x.n) + '"' + (d.also[x.n] ? ' checked' : '') + '>Also ' + esc(x.n) + '</label>'; }).join('') + '</div>' : '') +
     '<div class="bar">' + (own ? '<button type="button" data-dz="plain" data-v="">Standard look</button>' : '') + (dirty ? '<button type="button" data-dz="undo" data-v="">Discard</button>' : '') + (send ? '<button type="button" class="go" data-dz="save" data-v="">Publish to ' + esc(to.length > 2 ? to.length + ' levels' : to.join(' and ')) + '</button>' : '') + '</div>';
@@ -2497,7 +2562,7 @@ var HPER = ['Today', 'This week', 'This month', 'Last month', 'This quarter'];
 function hdPer() { var k = S.page === 'head' ? hdSub() : S.page, d = k === 'teams' ? 'Today' : 'This month', p = (S.hpers || {})[k] || d; return k === 'mix' && HPER.indexOf(p) < 2 ? 'This month' : p; }
 function hdFil() {
   var k = S.page === 'head' ? hdSub() : S.page, L = k === 'mix' ? HPER.slice(2) : HPER;
-  return (S.page === 'head' && S.user.heads && S.user.heads.length > 1 ? dd('hwho', S.hwho || S.user.heads[0].key, S.user.heads.map(function (x) { return [x.key, x.name + ', ' + x.title]; }), 'user', 'Whose screens') : '') + (k && k !== 'brief' ? dd('hper', hdPer(), L.map(function (p) { return [p, p]; }), 'cal', 'Period') : '') + '<button class="ic" id="href" aria-label="Refresh" title="Refresh">' + ic('ref') + '</button>';
+  return (S.page === 'head' && S.user.heads && S.user.heads.length > 1 ? dd('hwho', S.hwho || S.user.heads[0].key, S.user.heads.map(function (x) { return [x.key, x.name + (x.title ? ', ' + x.title : '')]; }), 'user', 'Whose screens') : '') + (k && k !== 'brief' ? dd('hper', hdPer(), L.map(function (p) { return [p, p]; }), 'cal', 'Period') : '') + '<button class="ic" id="href" aria-label="Refresh" title="Refresh">' + ic('ref') + '</button>';
 }
 /* Adds up team rows. Due and usual are added only over the teams that have them. */
 function hSum(R) {
@@ -2544,7 +2609,7 @@ function hdWait() {
 function hdLeft() { return S.hd.left > 0 ? '<p class="mut" style="margin:0 4px" role="status">Reading ' + S.hd.left + ' more ' + (S.hd.left > 1 ? 'teams' : 'team') + '</p>' : ''; }
 
 PG.head = function () {
-  var w = hdWait(); if (w) return w; var k = hdSub(), D = S.hd; if (!k) return '<section class="g"><h2>Nothing is open for ' + esc(D.who.title) + ' yet</h2><p class="mut">Switch a page on under Levels in People and teams.</p></section>';
+  var w = hdWait(); if (w) return w; var k = hdSub(), D = S.hd; if (!k) return '<section class="g"><h2>Nothing is open here yet</h2><p class="mut">Ghost can switch pages on for this level.</p></section>';
   return '<div class="bar sp"><p class="mut" style="margin:0 4px">What ' + esc(D.who.id) + ', ' + esc(D.who.title) + ', sees</p><div class="seg2">' + Object.keys(HP).filter(function (x) { return D.may[x]; }).map(function (x) { return '<button type="button" data-hsub="' + x + '" aria-pressed="' + (x === k) + '">' + PAGES[x] + '</button>'; }).join('') + '</div></div>' + PG[k]();
 };
 /* MD: one page */
@@ -2812,14 +2877,17 @@ $('main').addEventListener('click', function (e) {
   }
 
   if (b.dataset.nophoto !== undefined) { savePhoto(b.dataset.nophoto, ''); return; }
-  if (b.id === 'addu' || b.dataset.up !== undefined) { S.msg = ''; S.ladd = false; setTimeout(function () { zCoShow(); }, 0); S.edit = { key: '', id: '', company: 'Zavro', email: '', title: b.dataset.lv || S.acc.levels[S.acc.levels.length - 1].n, up: b.dataset.up || (S.user.team ? S.user.team.key : boss() ? '' : S.acc.me), rm: '', active: true, crm: false }; draw(); if (!boss()) scrollTo(0, 0); }
-  if (b.id === 'addl') { S.msg = ''; S.edit = null; S.ladd = true; draw(); }
-  if (b.dataset.zs !== undefined) { S.zs = S.zs === b.dataset.zs ? '' : b.dataset.zs; S.edit = null; S.ladd = false; S.msg = ''; draw(); return; }
+  if (b.dataset.co) { coClick(b); return; }
+  if (b.id === 'addu' || b.dataset.up !== undefined || b.dataset.first) {
+    S.msg = ''; var co = boss() ? S.co : zMe().company, In = zIn(co), D0 = zDes(co), has = function (k) { return In.some(function (u) { return u.active && u.level === k; }); };
+    S.edit = { key: '', id: '', company: co, email: '', t: b.dataset.lv || (has('manager') ? 'T0' : has('head') ? 'T2' : Object.keys(TW).filter(function (t) { return D0[t].length; })[0] || 'T3'), title: '', up: b.dataset.up || (S.user.team ? S.user.team.key : boss() ? '' : S.acc.me), rm: '', active: true, crm: false }; draw(); if (!boss()) scrollTo(0, 0); else if ($('uid') && !touch) $('uid').focus();
+  }
+  if (b.dataset.zs !== undefined) { S.zs = S.zs === b.dataset.zs ? '' : b.dataset.zs; S.edit = null; S.msg = ''; draw(); return; }
   if (b.dataset.dz) { dzClick(b); return; }
   if (b.dataset.mk) { b.disabled = true; b.textContent = 'Making the sheet'; call('apiTeamMake', [S.token, b.dataset.mk], function (r) { if (!r.ok) { b.disabled = false; b.textContent = 'Make their sheet'; tell('Not made', r.error); return; } S.acc = r.data; draw(); load(false, true); }); return; }
   if (b.dataset.cp) { var lk = window.PAGE_URL ? window.PAGE_URL + b.dataset.cp : S.acc.url + '?t=' + b.dataset.cp; (navigator.clipboard ? navigator.clipboard.writeText(lk) : Promise.reject()).then(function () { tell('Link copied', 'Only this team can sign in with it.'); }, function () { S.msg = 'Their link: ' + lk; draw(); scrollTo(0, 0); }); return; }
   if (b.dataset.hsub) { S.hsub = b.dataset.hsub; shell(); draw(true); return; }
-  if (b.id === 'ucx') { S.edit = null; S.ladd = false; draw(); }
+  if (b.id === 'ucx') { S.edit = null; draw(); }
   if (b.dataset.lroom) { hGo(b.dataset.lroom); return; }
   if (b.dataset.do) { var dn = b.getAttribute('aria-checked') !== 'true'; b.disabled = true; if (dn && !calm) { var dq = b.getBoundingClientRect(); burst(dq.left + 17, dq.top + 17, 18); } leadDo(b.dataset.do, dn); return; }
   if (b.dataset.acc) {
@@ -2832,8 +2900,7 @@ $('main').addEventListener('input', function (e) { var d = e.target.dataset; if 
 $('main').addEventListener('change', function (e) {
   var t = e.target, f = t.files && t.files[0];
   if (t.dataset.dzc) { dzPick(t); return; }
-  if (t.id === 'uro') { $('uups').innerHTML = zUps(t.value, $('uup') ? $('uup').value : ''); $('urms').hidden = zKind(t.value) !== 'rm'; zCoShow(); return; }
-  if (t.id === 'uup') { zCoShow(); return; }
+  if (t.id === 'uro') { var tv = t.value.split('|')[0]; $('uups').innerHTML = zUps(tv, $('uup') ? $('uup').value : ''); $('urms').hidden = zKind(tv) !== 'rm'; return; }
   if (t.dataset.photo !== undefined && f) { shrink(f, function (d) { if (d) savePhoto(t.dataset.photo, d); else tell('That photo did not open', 'Use a JPG or PNG picture.'); }); return; }
   if (t.dataset.sel) { if (t.checked) S.sel[t.dataset.sel] = 1; else delete S.sel[t.dataset.sel]; draw(); var z = document.querySelector('[data-sel="' + t.dataset.sel + '"]'); if (z) z.focus({ preventScroll: true }); return; }
   if (t.id === 'selall') { S.sel = {}; if (t.checked) S.lst.slice(0, S.more).forEach(function (i) { S.sel[i] = 1; }); draw(); }
@@ -2844,9 +2911,10 @@ $('main').addEventListener('submit', function (e) {
   if (e.target.id === 'hf') { var ht = $('ht'), tx = ht.value; ht.value = ''; ht.style.height = ''; hSend(tx); ht.focus(); return; }
   if (e.target.id === 'uf') {
     var ug = e.target.querySelector('.go'), top = S.edit.level === 'top'; ug.disabled = true; $('um').className = 'mut'; $('um').textContent = 'Saving. A new manager also gets a sheet now, so this can take a minute.';
-    saveUser({ key: S.edit.key, uid: $('uky') ? $('uky').value : '', id: $('uid').value, ats: $('uats') ? $('uats').value : '', company: $('uco') ? $('uco').value : '', email: S.edit.email || '', title: top ? '' : $('uro').value, up: top ? '' : $('uup').value, rm: $('urm') ? $('urm').value : '', pin: $('upi') ? $('upi').value : '', active: top || $('uac').checked, crm: !!S.edit.crm }, function (m) { ug.disabled = false; $('um').className = 'err'; $('um').textContent = m; });
+    saveUser({ key: S.edit.key, uid: $('uky') ? $('uky').value : '', id: $('uid').value, ats: $('uats') ? $('uats').value : '', company: S.edit.company || '', email: S.edit.email || '', title: top ? '' : $('uro').value.split('|')[0], des: top ? '' : $('uro').value.split('|')[1], up: top ? '' : $('uup').value, rm: $('urm') ? $('urm').value : '', pin: $('upi') ? $('upi').value : '', active: top || $('uac').checked, crm: !!S.edit.crm }, function (m) { ug.disabled = false; $('um').className = 'err'; $('um').textContent = m; });
   }
-  if (e.target.id === 'lf') { var lg = e.target.querySelector('.go'); lg.disabled = true; call('apiLevelAdd', [S.token, { n: $('lvn').value, group: $('lvg').value, under: $('lvu').value, kind: $('lvk').value }], function (r) { if (!r.ok) { lg.disabled = false; $('lvm').textContent = r.error; return; } S.acc = r.data; S.ladd = false; S.msg = 'Level added.'; draw(); }); return; }
+  if (e.target.id === 'cof') { var cn = $('con').value.replace(/\s+/g, ' ').trim(), old = S.cf === 'ren' ? S.co : ''; coDo({ act: old ? 'rename' : 'add', n: old, to: cn }, e.target.querySelector('.go'), old ? 'Name changed.' : cn + ' is ready.', function () { S.co = cn; if (!old) S.cv = 'ppl'; }); return; }
+  if (e.target.classList.contains('dsf')) { var dv = e.target.querySelector('input').value.replace(/\s+/g, ' ').trim(), dn = e.target.dataset.n; if (dv === dn) { S.dt = ''; draw(); return; } if (!dv) { $('com').textContent = 'Type the designation.'; return; } coDo({ act: 'des', n: S.co, t: e.target.dataset.t, name: dn, to: dv }, e.target.querySelector('button'), dn ? dn + ' is now ' + dv + '.' : dv + ' is added on ' + e.target.dataset.t + '.'); return; }
   if (e.target.id === 'namf') { var nb = e.target.querySelector('.go'); nb.disabled = true; call('apiChangeName', [S.token, $('n0').value], function (r) {
     nb.disabled = false; if (!r.ok) { $('nm0').className = 'err'; $('nm0').textContent = r.error; return; }
     var o = S.user.id.toLowerCase(); S.user.id = r.data; S.user.first = first(r.data); S.acc = null; keep('ats_id', r.data); keep('ats_nm', S.user.first); keep('ats_folk', JSON.stringify([{ i: r.data, n: S.user.first }].concat(folk().filter(function (p) { return p.i.toLowerCase() !== o && p.i.toLowerCase() !== r.data.toLowerCase(); })).slice(0, 4)));

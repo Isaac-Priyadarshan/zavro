@@ -15,7 +15,7 @@ const TPL = [
 
 export function person(c) {
   const rm = c.kind === 'rm', head = c.kind === 'head', id = rm ? ME : head ? 'DEV MENON' : BOSS;
-  return { id, company: 'Zavro', role: rm ? 'RM' : head ? 'Head' : 'Lead', rm: rm ? ME : '', first: id.split(' ')[0], crm: !!c.can.crm, level: c.kind, title: c.title, can: c.can, look: c.look, chat: true, team: head ? null : { key: 'm', name: BOSS }, vt: head ? [{ key: 'm', name: BOSS }, { key: 'm2', name: 'VIKRAM SHAH' }] : undefined };
+  return { id, company: '', role: rm ? 'RM' : head ? 'Head' : 'Lead', rm: rm ? ME : '', first: id.split(' ')[0], crm: !!c.can.crm, level: c.kind, title: c.title, can: c.can, look: c.look, chat: true, team: head ? null : { key: 'm', name: BOSS }, vt: head ? [{ key: 'm', name: BOSS }, { key: 'm2', name: 'VIKRAM SHAH' }] : undefined };
 }
 
 /* The same things the server takes out when a page is off for a level (accScore_ and accBoard_) */
@@ -88,9 +88,9 @@ function head(c, fresh) {
   return { user: person(c), who: { key: 'h', id: 'DEV MENON', title: c.title }, may, left: 0, busy: 0, miss: '', today: at(0).slice(0, 10), now: '15:30', rows, teams: T.map(([key, name]) => ({ key, name, title: 'AGM', unit: unit[key][0], unitName: unit[key][1] })), mix, weeks, cust: may.cust ? cust : null, alerts: [{ l: 2, t: 'Fixed visits are not happening', d: '31% of the visits fixed this month are done.' }, { l: 1, t: 'Team LEELA NAIR is at 56% of target this month', d: 'Furthest behind: Visits done.' }] };
 }
 function people(c) {
-  const lv = (n, group, kind, order) => ({ n, group, kind, order, on: {} }), boss = c.kind === 'head', u = (key, id, title, level, up, order) => ({ key, id, ats: id, company: 'Zavro', title, level, group: level, order, up, place: level === 'rm' ? 'm' : key, rm: level === 'rm' ? id : '', active: true, last: 'today', email: '', crm: true, chat: 'all', can: {} });
-  const L = [u('m', BOSS, boss ? 'AGM' : c.title, 'manager', boss ? 'h' : '', 42)].concat(RMS.map((n, i) => u('r' + i, n, 'RM', 'rm', 'm', 51))); if (boss) L.unshift(u('h', 'DEV MENON', c.title, 'head', '', 30));
-  return { me: boss ? 'h' : 'm', add: false, lists: {}, log: [], rms: RMS, users: L, url: '', levels: [lv(boss ? c.title : 'UH', 'UH', 'head', 30), lv(boss ? 'AGM' : c.title, 'Manager', 'manager', 42), lv('RM', 'RM', 'rm', 51)], sheets: [{ key: 'm', kind: 'Team', file: 'Sample team', url: '#', code: 'asha' }].concat(boss ? [{ key: 'h', kind: 'Head', file: 'Sample unit', url: '#', code: 'dev' }] : []) };
+  const lv = (n, group, kind, order) => ({ n, group, kind, order, on: {} }), boss = c.kind === 'head', u = (key, id, title, t, level, up, order) => ({ t, key, id, ats: id, company: 'Sample company', title, level, group: { head: 'UH', manager: 'Manager', rm: 'RM' }[level], order, up, place: level === 'rm' ? 'm' : key, rm: level === 'rm' ? id : '', active: true, last: 'today', email: '', crm: true, chat: 'all', can: {} });
+  const L = [u('m', BOSS, boss ? 'AGM' : c.title, 'T2', 'manager', boss ? 'h' : '', 42)].concat(RMS.map((n, i) => u('r' + i, n, 'RM', 'T0', 'rm', 'm', 51))); if (boss) L.unshift(u('h', 'DEV MENON', c.title, 'T3', 'head', '', 30));
+  return { me: boss ? 'h' : 'm', add: false, lists: {}, companies: [], log: [], rms: RMS, users: L, url: '', levels: [lv('T3', 'UH', 'head', 30), lv('T2', 'Manager', 'manager', 42), lv('T0', 'RM', 'rm', 51)], sheets: [{ key: 'm', kind: 'Team', file: 'Sample team', url: '#', code: 'asha' }].concat(boss ? [{ key: 'h', kind: 'Head', file: 'Sample unit', url: '#', code: 'dev' }] : []) };
 }
 /* Answers a question of the page. Anything that would save says that this is a preview. */
 export function answer(c, fn, args) {
