@@ -485,7 +485,7 @@ var IC = {
   key: '<circle cx="8" cy="8" r="4.500"/><path d="m11.300 11.300 8.700 8.700M16.500 16.500l2.500-2.500"/>', ball: '<circle cx="12" cy="12" r="8.500"/><path d="M8 4.700c2.500 4 2.500 10.600 0 14.600M16 4.700c-2.500 4-2.500 10.600 0 14.600"/>',
   ship: '<path d="M12 2.500c4 3.500 5 8 3.800 13H8.200C7 10.500 8 6 12 2.500zM8 12l-3.500 4v3L8 17.500M16 12l3.500 4v3L16 17.500M12 18.500v3"/><circle cx="12" cy="9.500" r="1.800"/>',
   diya: '<path d="M3 14h18c-1 4-4.500 6-9 6s-8-2-9-6zM12 11.500c-2.600-1.600-1.800-4.500 0-7.500 1.800 3 2.600 5.900 0 7.500z"/>', sun: '<circle cx="12" cy="12" r="4.200"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>',
-  see: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>', signs: '<path d="M10 4h7a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-7M3 12h11M10.500 8l4 4-4 4"/>', up: '<path d="m6 15 6-6 6 6"/>',
+  see: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>', signs: '<path d="M10 4h7a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-7M3 12h11M10.500 8l4 4-4 4"/>', ats: '<path d="M9 3v5M15 3v5M6.500 8h11v3a5.500 5.500 0 0 1-11 0zM12 16.500V21"/>', up: '<path d="m6 15 6-6 6 6"/>',
   look: '<path d="M12 3a9 9 0 1 0 0 18c1.700 0 2-1.200 1.400-2.200-.8-1.500 0-2.800 1.600-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M9.500 8h.01M14.500 7.500h.01"/>',
   board: '<rect x="3.500" y="3.500" width="7" height="9" rx="2"/><rect x="13.500" y="3.500" width="7" height="5" rx="2"/><rect x="13.500" y="11.500" width="7" height="9" rx="2"/><rect x="3.500" y="15.500" width="7" height="5" rx="2"/>',
   source: '<path d="M4 5h16l-6 7.500V19l-4 2v-8.500z"/>', pipe: '<path d="M3 17l5-5 4 3 8-9M15 6h5v5"/>', grow: '<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 9.500c0-3 2.500-5 7-5 0 4-3 6-7 6"/>', score: '<path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/>',
@@ -737,13 +737,13 @@ function teamGo(key) {
 function signedOut(msg) {
   if (PV) return;
   S.tc = (S.tc || 0) + 1; waiting = 0; $('busy').hidden = true; S.hd = null; S.hwho = S.hsub = S.hunit = ''; S.hpers = {}; S.told = 0; LW = null;
-  S.dz = null; S.zs = ''; S.token = ''; S.acc = S.ld = null; S.v = null; S.user = null; S.users = null; S.page = ''; S.peek = false; S.b = null; S.period = 'today'; S.bper = 'month'; S.brm = S.rm = S.proj = S.post = S.list = ''; S.edit = null; S.req++;
+  S.dz = null; S.zs = ''; S.token = ''; pulled = 0; S.acc = S.ld = S.ats = null; S.v = null; S.user = null; S.users = null; S.page = ''; S.peek = false; S.b = null; S.period = 'today'; S.bper = 'month'; S.brm = S.rm = S.proj = S.post = S.list = ''; S.edit = null; S.req++;
   keep(KEY, null); keep('ats_co', null); keep('ats_logos', null); HQ.logos = {}; brandOn(); drawer(false); unsplash(true);
   S.p = null; S.c = null; S.pan = null; pDraw(); S.sel = {}; S.f = Object.assign({}, F0); S.prev = S.one = S.tedit = S.rp = null; S.pst = ''; K = null; H = newH(); hBusy = 0; clearTimeout(hT); RC = RP = null; rcT = 0; S.rrm = ''; S.pnew = null; document.body.classList.remove('crm', 'chatp'); S.ph = {}; S.phAt = null; S.ci = 0; clearInterval(tick); $('call').hidden = true; later = []; if (endParty) endParty(); $('say').hidden = true; $('main').innerHTML = ''; $('app').hidden = true; $('side').hidden = true; gateway(); $('lerr').textContent = msg || ''; scrollTo(0, 0);
 }
 $('out').onclick = function () { var t = S.token; signedOut(''); call('apiLogout', [t], function () {}, true); };
 /* The page opens with the last saved numbers, then this brings the newest ones in the background. */
-function freshen() { if (S.v && S.v.age > 60) load(true, true); }
+function freshen() { if (S.v && S.v.age > 60) load(true, true); pullAuto(); }
 
 /* ---------- load ---------- */
 function load(fresh, quiet) {
@@ -765,6 +765,23 @@ function load(fresh, quiet) {
     shell(); draw(!quiet && !first_); if (first_) { hPoll(); rcT = Date.now() - 200000; unsplash(); setTimeout(callBack, 2200); if (S.user.level === 'rm' && S.user.crm) setTimeout(function () { if (S.user && !S.c) crmLoad(true); }, 3500); } else cheer();
     if (!fresh) freshen();
   }, quiet);
+}
+/* Brings the newest numbers from ATS, then the page is read again. The button: an RM their own, a manager the RM on screen or the whole team. By itself: when the link is opened or comes back in front, if the numbers are older than 5 minutes. Ghost's timer does it every 15 minutes, and an open page reads those every 3. */
+var pulling = 0, pulled = 0;
+function pullNew() {
+  if (Date.now() - pulling < 30000) return;
+  pulling = Date.now();
+  call('apiFetch', [S.token, { rm: BOARD[S.page] ? S.brm : S.rm }], function (r) {
+    pulling = 0;
+    if (!r.ok) tell('Showing the last saved numbers', r.error);
+    if (BOARD[S.page]) board(true);
+    load(true, BOARD[S.page]);
+  });
+}
+function pullAuto() {
+  if (PV || !S.token || !S.v || S.v.none || Date.now() - pulled < 300000) return;
+  pulled = Date.now();
+  call('apiFetch', [S.token, { auto: 1 }], function (r) { if (r.ok && r.data.fetched) load(true, true); }, true);   // no numbers from ATS: the saved ones stay, without a message
 }
 setInterval(function () { if (S.token && S.v && !document.hidden) load(true, true); }, 180000);
 /* ---------- live moments: every open screen asks once a minute who has fixed a visit or booked ---------- */
@@ -793,7 +810,7 @@ function pulse() {
   }, true);
 }
 setInterval(pulse, 60000);
-document.addEventListener('visibilitychange', function () { if (!document.hidden) pulse(); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { pulse(); pullAuto(); } });
 
 
 /* ---------- side menu ---------- */
@@ -815,7 +832,7 @@ $('scrim').onclick = function () { drawer(false); };
 $('logo').onclick = function () { if (small.matches) drawer(false); else { folded(!document.body.classList.contains('mini')); setTimeout(paint, 260); } };
 addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('menu')) drawer(false); });
 
-var PAGES = { lead: 'Leader dashboard', board: 'Dashboard', source: 'Sources and projects', pipe: 'Pipeline', grow: 'Growth', score: 'Scorecard', calls: 'Calling', visits: 'Visits', money: 'Bookings', crm: 'CRM today', leads: 'Leads', kan: 'Deal board', fol: 'Follow-ups', wa: 'WhatsApp', rep: 'CRM reports', lw: 'Lead Watch', chat: 'Team chat', rc: 'After the call', rp: 'Share report', users: 'People and teams', see: 'What they see', signs: 'Sign-ins', head: 'Units and heads', brief: 'Summary', units: 'Units compared', teams: 'Managers side by side', mix: 'Projects and sources', look: 'Themes', me: 'My profile' };
+var PAGES = { lead: 'Leader dashboard', board: 'Dashboard', source: 'Sources and projects', pipe: 'Pipeline', grow: 'Growth', score: 'Scorecard', calls: 'Calling', visits: 'Visits', money: 'Bookings', crm: 'CRM today', leads: 'Leads', kan: 'Deal board', fol: 'Follow-ups', wa: 'WhatsApp', rep: 'CRM reports', lw: 'Lead Watch', chat: 'Team chat', rc: 'After the call', rp: 'Share report', users: 'People and teams', see: 'What they see', signs: 'Sign-ins', ats: 'ATS connection', head: 'Units and heads', brief: 'Summary', units: 'Units compared', teams: 'Managers side by side', mix: 'Projects and sources', look: 'Themes', me: 'My profile' };
 var BOARD = { board: 1, source: 1, pipe: 1, grow: 1 };
 var PERIODS = [['today', 'Today'], ['yesterday', 'Yesterday'], ['week', 'This week'], ['lastweek', 'Last week'], ['month', 'This month'], ['lastmonth', 'Last month'], ['quarter', 'This quarter'], ['all', 'Since July']];
 /* ---------- the RM side ---------- */
@@ -845,7 +862,7 @@ function levelUp() {
 }
 var CR = ['crm', 'leads', 'kan', 'fol', 'wa', 'rep'], FIX = { score: 1, lead: 1, users: 1, me: 1 };   // FIX: always there
 var MENUS = {
-  top: [['Ghost', ['users', 'see', 'signs']], ['Settings', ['me']]],
+  top: [['Ghost', ['users', 'see', 'signs', 'ats']], ['Settings', ['me']]],
   head: [['', ['brief', 'units', 'teams', 'mix', 'users']], ['Settings', ['look', 'me']]],
   manager: [['Leading', ['lead', 'users']], ['Business', ['board', 'source', 'pipe', 'grow']], ['Work together', ['lw', 'chat', 'rc', 'rp']], ['CRM', CR], ['Team', ['score', 'calls', 'visits', 'money']], ['Settings', ['look', 'me']]],
   rm: [['', ['score', 'calls', 'visits', 'money', 'lw', 'chat', 'rc']], ['CRM', CR], ['Yours', ['look', 'me']]]
@@ -885,8 +902,8 @@ function pace() { var q = S.v.metrics.filter(function (m) { return m.due > 0; })
 function shell() {
   if (!PV) { keep('ats_co', S.user.level === 'top' ? null : S.user.company || null); if (S.phAt === null) photos(''); } brandOn();
   var u = S.user, v = S.v, adm = isAdm(), peek = u.role !== 'RM' && !adm;
-  if (!S.page || boss() && ['users', 'see', 'signs', 'me'].indexOf(S.page) < 0 || S.page === 'look' && LK().lock || adm && BOARD[S.page] && !can(S.page) || ['lw', 'rc', 'rp', 'calls', 'visits'].indexOf(S.page) >= 0 && !can(S.page) || CRMP[S.page] && !u.crm && !S.peek || S.page === 'money' && !can('book') || v.none && ['users', 'head', 'look', 'me', 'see', 'signs'].indexOf(S.page) < 0 && !(HP[S.page] && lvl() === 'head' && can(S.page)) || S.page === 'head' && lvl() === 'head' && hpList().length) S.page = land();
-  var bd = BOARD[S.page], crm = !!CRMP[S.page], plain = crm || HP[S.page] || ['users', 'head', 'me', 'look', 'lw', 'chat', 'rc', 'rp', 'see', 'signs'].indexOf(S.page) >= 0;
+  if (!S.page || boss() && ['users', 'see', 'signs', 'ats', 'me'].indexOf(S.page) < 0 || S.page === 'look' && LK().lock || adm && BOARD[S.page] && !can(S.page) || ['lw', 'rc', 'rp', 'calls', 'visits'].indexOf(S.page) >= 0 && !can(S.page) || CRMP[S.page] && !u.crm && !S.peek || S.page === 'money' && !can('book') || v.none && ['users', 'head', 'look', 'me', 'see', 'signs', 'ats'].indexOf(S.page) < 0 && !(HP[S.page] && lvl() === 'head' && can(S.page)) || S.page === 'head' && lvl() === 'head' && hpList().length) S.page = land();
+  var bd = BOARD[S.page], crm = !!CRMP[S.page], plain = crm || HP[S.page] || ['users', 'head', 'me', 'look', 'lw', 'chat', 'rc', 'rp', 'see', 'signs', 'ats'].indexOf(S.page) >= 0;
   $('nav').innerHTML = menu().map(function (g, i) { var c = g[0] || v.none && u.title; return (c ? '<div class="cap"' + (i ? '' : ' style="padding-top:2px"') + '>' + esc(c) + '</div>' : '') + g[1].map(item).join(''); }).join('');
   document.body.classList.toggle('adm', adm); document.body.classList.toggle('crm', crm); document.body.classList.toggle('chatp', S.page === 'chat'); dress(!adm && !crm);
   $('uini').innerHTML = ava(u.rm || u.id); $('unam').textContent = u.id; $('urol').textContent = boss() ? '' : [u.title, u.company].filter(Boolean).join(', '); $('bnm').innerHTML = boss() ? '' : '<small>' + hail() + ',</small>' + esc(first(u.id)); document.body.classList.toggle('gho', boss()); hqShow();
@@ -912,7 +929,7 @@ $('nav').onclick = function (e) {
   if (b.dataset.p === 'users') { S.co = ''; S.zs = ''; S.cf = ''; } go(b.dataset.p);
 };
 function go(p) {
-  S.page = p; S.edit = null; S.tedit = null; S.sel = {}; S.more = 60; panel(null); if (p === 'rc' && RC && Date.now() - rcT > 5000) rcLoad(true); if (p === 'rp' && RP && RP.k === 'today') RP = null; if (CRMP[p]) { if (!S.c || !ready() || Date.now() - S.cat > 60000) crmLoad(!!S.c && ready()); if (p === 'rep') S.rp = null; } S.msg = ''; S.proj = S.post = S.list = '';
+  S.page = p; S.ats = null; S.edit = null; S.tedit = null; S.sel = {}; S.more = 60; panel(null); if (p === 'rc' && RC && Date.now() - rcT > 5000) rcLoad(true); if (p === 'rp' && RP && RP.k === 'today') RP = null; if (CRMP[p]) { if (!S.c || !ready() || Date.now() - S.cat > 60000) crmLoad(!!S.c && ready()); if (p === 'rep') S.rp = null; } S.msg = ''; S.proj = S.post = S.list = '';
   if (small.matches) drawer(false);
   shell(); draw(true); scrollTo(0, 0);
 };
@@ -947,7 +964,7 @@ document.addEventListener('click', function (e) {
   if (e.target.closest('#back')) { peek(false); return; }
   if (e.target.closest('#cref')) { S.rp = null; crmLoad(); return; }
   if (e.target.closest('#adl')) { if (!ready()) return; S.amsg = ''; panel({ add: 1 }); return; }
-  if (e.target.closest('#ref')) { if (BOARD[S.page]) board(true); load(true, BOARD[S.page]); }
+  if (e.target.closest('#ref')) pullNew();
 });
 document.addEventListener('keydown', function (e) {
   var d = document.querySelector('.dd.open'); if (!d) return;
@@ -2406,6 +2423,23 @@ PG.signs = function () {
   var A = S.acc; if (!A || A.err) return PG.users();
   return '<section class="g" style="max-width:760px"><h2>Last sign-ins</h2><p class="mut">The newest 60, from every team.</p>' + (A.log.length ? '<ul class="slog">' + A.log.map(function (x) { return '<li class="' + (x[2] ? '' : 'dn') + '"><b>' + esc(x[1]) + '</b><span>' + (x[2] ? 'Signed in' : 'Wrong PIN') + '</span><span class="mut">' + when(x[0]) + '</span></li>'; }).join('') + '</ul>' : '<p class="mut">Sign-ins are listed from now on.</p>') + '</section>';
 };
+/* ---------- Ghost: the ATS login. Typed once; Google renews it from then on ---------- */
+function atsDo(fn, args, b) {
+  if (b) b.disabled = true;
+  call(fn, [S.token].concat(args), function (r) {
+    if (b) b.disabled = false; S.atc = false;
+    if (r.ok) { S.ats = r.data; S.msg = fn === 'apiAtsIn' ? 'ATS is connected.' : fn === 'apiAtsOut' ? 'ATS is disconnected. The saved numbers stay.' : ''; } else if (!S.ats) S.ats = { err: r.error };
+    if (S.page === 'ats') { if (r.ok || !$('atm')) draw(); else $('atm').textContent = r.error; }
+  });
+}
+PG.ats = function () {
+  var a = S.ats; if (!a) { atsDo('apiAts', []); return '<div class="load"><i></i></div>'; }
+  if (a.err) { S.ats = null; return '<section class="g"><p class="err">' + esc(a.err) + '</p></section>'; }
+  var on = a.state === 'on';
+  return '<section class="g" style="max-width:560px"><h2>' + (on ? 'ATS is connected' : a.state === 'again' ? 'Connect ATS again' : 'Connect ATS') + '</h2>' + (S.msg ? '<p class="okm" role="status">' + esc(S.msg) + '</p>' : '') +
+    (on ? '<p class="mut">Zavro renews this by itself and brings the numbers every 15 minutes, from 8 AM to 8:30 PM. No extension and no computer has to be on.</p><dl class="ocd"><dt>ATS user</dt><dd>' + esc(a.user) + '</dd><dt>Connected</dt><dd>' + when(a.on) + '</dd><dt>Last renewed</dt><dd>' + when(a.at) + '</dd><dt>Numbers last brought</dt><dd>' + (when(a.last) || 'Not yet') + '</dd></dl><div class="bar" style="margin-top:16px">' + (S.atc ? '<span>Stop bringing numbers?</span><button type="button" data-ats="out">Yes, disconnect</button><button type="button" data-ats="no">Keep it</button>' : '<button type="button" data-ats="ask">Disconnect</button>') + '</div><p id="atm" class="err" role="status"></p>'
+      : '<p class="mut">' + (a.state === 'again' ? 'ATS stopped the last connection. The saved numbers are still here. ' : '') + 'Type the ATS username and password once. The password goes to ATS for this sign-in and is not saved.</p><form class="u" id="atsf" style="grid-template-columns:1fr"><label>ATS username<input id="at0" autocomplete="off" autocapitalize="none" spellcheck="false" value="' + esc(a.user) + '"></label><label>ATS password<input id="at1" type="password" autocomplete="off"></label><button class="go">Connect</button><p id="atm" class="err" role="status"></p></form>') + '</section>';
+};
 /* ---------- Ghost: what each level sees. A draft on the left, the real page with pretend data beside it; nothing changes for anybody until Publish ---------- */
 var DZ_ = { money: 'Revenue figures', msg: 'Edit messages and pictures', chatset: 'Chat access and groups', rmwise: 'Numbers per RM', cust: 'Customer names and phones', full: 'Open each team fully' };   // switches that are not a page of their own
 function dzLv() { if (S.dz.lv === 'T1') S.dz.lv = 'T0'; return S.acc.levels.filter(function (l) { return l.n === S.dz.lv; })[0]; }   // RM and Senior RM always share one view: T1 follows T0
@@ -2851,6 +2885,7 @@ $('main').addEventListener('click', function (e) {
     S.msg = ''; var co = boss() ? S.co : zMe().company, In = zIn(co), D0 = zDes(co), has = function (k) { return In.some(function (u) { return u.active && u.level === k; }); };
     S.edit = { key: '', id: '', company: co, email: '', t: b.dataset.lv || (has('manager') ? 'T0' : has('head') ? 'T2' : Object.keys(TW).filter(function (t) { return D0[t].length; })[0] || 'T3'), title: '', up: b.dataset.up || (S.user.team ? S.user.team.key : boss() ? '' : S.acc.me), rm: '', active: true, crm: false }; draw(); if (!boss()) scrollTo(0, 0); else if ($('uid') && !touch) $('uid').focus();
   }
+  if (b.dataset.ats) { if (b.dataset.ats === 'out') atsDo('apiAtsOut', [], b); else { S.atc = b.dataset.ats === 'ask'; S.msg = ''; draw(); } return; }
   if (b.dataset.zs !== undefined) { S.zs = S.zs === b.dataset.zs ? '' : b.dataset.zs; S.edit = null; S.msg = ''; draw(); return; }
   if (b.dataset.dz) { dzClick(b); return; }
   if (b.dataset.mk) { b.disabled = true; b.textContent = 'Making the sheet'; call('apiTeamMake', [S.token, b.dataset.mk], function (r) { if (!r.ok) { b.disabled = false; b.textContent = 'Make their sheet'; tell('Not made', r.error); return; } S.acc = r.data; draw(); load(false, true); }); return; }
@@ -2890,6 +2925,7 @@ $('main').addEventListener('submit', function (e) {
     var o = S.user.id.toLowerCase(); S.user.id = r.data; S.user.first = first(r.data); S.acc = null; keep('ats_id', r.data); keep('ats_nm', S.user.first); keep('ats_folk', JSON.stringify([{ i: r.data, n: S.user.first }].concat(folk().filter(function (p) { return p.i.toLowerCase() !== o && p.i.toLowerCase() !== r.data.toLowerCase(); })).slice(0, 4)));
     shell(); draw(); $('nm0').className = 'okm'; $('nm0').textContent = 'Name changed. Sign in with it from now on.';
   }); return; }
+  if (e.target.id === 'atsf') { if (!$('at0').value.trim() || !$('at1').value) { $('atm').textContent = 'Type the ATS username and password.'; return; } $('atm').textContent = ''; atsDo('apiAtsIn', [$('at0').value, $('at1').value], e.target.querySelector('.go')); $('at1').value = ''; return; }
   if (e.target.id === 'pinf') call('apiChangePin', [S.token, $('p0').value, $('p1').value], function (r) { $('pm').className = r.ok ? 'okm' : 'err'; $('pm').textContent = r.ok ? 'PIN changed.' : r.error; if (r.ok) { $('p0').value = ''; $('p1').value = ''; } });
 });
 
