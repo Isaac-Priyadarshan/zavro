@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#171a4e"><title>Zavro Office</title>
-<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon-192.png?v=lotus"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Zavro Office"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>
 /* The page lives here; every number comes from the sign-in script, which checks who is asking on each call */
@@ -510,7 +510,7 @@ function lotus() {
     [[-62, 'o', 7, 0], [62, 'o', -7, 0], [-31.7, 'm', 4.5, -0.35], [31.7, 'm', -4.5, -0.35], [0, 'c', 1.6, -0.7]].map(function (q) { return '<g style="--r:' + q[0] + 'deg"><path d="' + P + '" fill="url(#' + id + q[1] + ')" style="--q:' + q[2] + 'deg;--d:' + q[3] + 's"/></g>'; }).join('') + '</svg>';
 }
 document.querySelectorAll('[data-lotus]').forEach(function (e) { e.innerHTML = lotus(); });
-/* Our lotus is only for the sign-in page and Ghost. Everybody else sees the logo of their own company, or its first letters until there is one */
+/* The tab icon is our lotus for every login. Inside, the lotus is only for the sign-in page and Ghost; everybody else sees the logo of their own company, or its first letters until there is one */
 function myCo() { var u = S.user; return u ? (u.level === 'top' ? '' : u.company || '') : keep('ats_co'); }
 function mark() {
   var c = myCo(), g = HQ.logos[c]; if (!c) return lotus();
@@ -519,7 +519,7 @@ function mark() {
 function brandOn() {
   var c = myCo(), g = HQ.logos[c] || '', k = c + '|' + g; if (S.mk === k) return; S.mk = k;
   document.querySelectorAll('#logo,#menu,#splash .mark,.pal .mkx').forEach(function (e) { e.innerHTML = mark(); });
-  document.title = c || 'Zavro Office'; document.querySelector('link[rel=icon]').href = g || '../favicon.png';
+  document.title = c || 'Zavro Office';
 }
 
 /* ---------- themes: colours, names, levels and the booking celebration ---------- */
