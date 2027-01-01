@@ -38,6 +38,7 @@ input,select{font-size:16px}select option{background:var(--pop);color:var(--ink)
 button{cursor:pointer;transition:background .15s,border-color .15s}button:hover{background:rgb(var(--w)/.15)}
 .go{background:linear-gradient(90deg,var(--a),var(--b));border:0;color:var(--on);font-weight:600}.go:hover{background:linear-gradient(90deg,var(--a),var(--b));filter:brightness(1.12)}button:disabled{opacity:.55}
 .ic{width:42px;padding:0;display:grid;place-items:center;flex:none}
+#ref,.rf{width:auto;min-width:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;white-space:nowrap}#ref span:empty,.rf span:empty{display:none}#ref.on,.rf.on{min-width:212px}#ref.on svg,.rf.on svg{animation:refr 1s linear infinite}@keyframes refr{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:no-preference){#ref,.rf{transition:min-width .25s}}@media(prefers-reduced-motion:reduce){#ref.on svg,.rf.on svg{animation:none}}
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
 
 /* sign in and first loading */
@@ -728,7 +729,7 @@ function newLink(d) {
 function teamGo(key) {
   call('apiTeam', [S.token, key], function (r) {
     if (!r.ok) { tell('The team did not open', r.error); return; }
-    var p = S.page; S.tc = (S.tc || 0) + 1; S.req++; waiting = 0; $('busy').hidden = true;
+    var p = S.page; S.tc = (S.tc || 0) + 1; pulling = lwBusy = lwTry = 0; S.req++; waiting = 0; $('busy').hidden = true;
     S.v = S.b = S.ld = S.acc = S.p = S.c = null; S.bq = ''; S.rm = S.brm = S.proj = S.post = S.list = S.rrm = ''; S.sel = {}; S.f = Object.assign({}, F0); S.prev = S.one = S.tedit = S.rp = null; panel(null);
     H = newH(); hBusy = 0; clearTimeout(hT); RC = RP = LW = null; rcT = 0; LO.rm = LO.src = LO.st = LO.q = ''; S.ph = {}; S.phAt = null; later = [];
     if (S.user.vt) { p = ''; S.hd = null; } S.page = p; splash(key ? 'Opening the team' : 'Bringing your teams together'); load(); if (CRMP[p]) crmLoad();
@@ -736,7 +737,7 @@ function teamGo(key) {
 }
 function signedOut(msg) {
   if (PV) return;
-  S.tc = (S.tc || 0) + 1; waiting = 0; $('busy').hidden = true; S.hd = null; S.hwho = S.hsub = S.hunit = ''; S.hpers = {}; S.told = 0; LW = null;
+  S.tc = (S.tc || 0) + 1; pulling = lwBusy = lwTry = 0; waiting = 0; $('busy').hidden = true; S.hd = null; S.hwho = S.hsub = S.hunit = ''; S.hpers = {}; S.told = 0; LW = null;
   S.dz = null; S.zs = ''; S.token = ''; pulled = 0; S.acc = S.ld = S.ats = null; S.v = null; S.user = null; S.users = null; S.page = ''; S.peek = false; S.b = null; S.period = 'today'; S.bper = 'month'; S.brm = S.rm = S.proj = S.post = S.list = ''; S.edit = null; S.req++;
   keep(KEY, null); keep('ats_co', null); keep('ats_logos', null); HQ.logos = {}; brandOn(); drawer(false); unsplash(true);
   S.p = null; S.c = null; S.pan = null; pDraw(); S.sel = {}; S.f = Object.assign({}, F0); S.prev = S.one = S.tedit = S.rp = null; S.pst = ''; K = null; H = newH(); hBusy = 0; clearTimeout(hT); RC = RP = null; rcT = 0; S.rrm = ''; S.pnew = null; document.body.classList.remove('crm', 'chatp'); S.ph = {}; S.phAt = null; S.ci = 0; clearInterval(tick); $('call').hidden = true; later = []; if (endParty) endParty(); $('say').hidden = true; $('main').innerHTML = ''; $('app').hidden = true; $('side').hidden = true; gateway(); $('lerr').textContent = msg || ''; scrollTo(0, 0);
@@ -746,11 +747,12 @@ $('out').onclick = function () { var t = S.token; signedOut(''); call('apiLogout
 function freshen() { if (S.v && S.v.age > 60) load(true, true); pullAuto(); }
 
 /* ---------- load ---------- */
-function load(fresh, quiet) {
+function load(fresh, quiet, done) {
   if (!S.token) { signedOut(''); return; }
-  if (quiet && S.v && S.v.none) { if (onHead()) headLoad(true, true); return; }
+  if (quiet && S.v && S.v.none) { if (done) done(); if (onHead()) headLoad(true, true); return; }
   var id = ++S.req;
   call('apiScore', [S.token, { rm: S.rm, period: S.period, fresh: !!fresh }], function (r) {
+    if (done) done();
     if (id !== S.req) return;
     open_();
     if (!r.ok) {
@@ -766,23 +768,28 @@ function load(fresh, quiet) {
     if (!fresh) freshen();
   }, quiet);
 }
-/* Brings the newest numbers from ATS, then the page is read again. The button: an RM their own, a manager the RM on screen or the whole team. By itself: when the link is opened or comes back in front, if the numbers are older than 5 minutes. Ghost's timer does it every 15 minutes, and an open page reads those every 3. */
-var pulling = 0, pulled = 0;
+/* Brings the newest numbers from ATS, then the page is read again. The button: an RM their own, a manager the RM on screen or the whole team. By itself: when the link is opened or comes back in front, if the numbers are older than 5 minutes. Ghost's timer does it every 30 minutes, and an open page reads those every 3. */
+var pulling = 0, pulled = 0, refAt = '';
+/* The Refresh button says what happens: "Updating" while numbers come from ATS, then when they were brought. */
+function refShow() {
+  var b = $('ref'); if (!b) return;
+  var t = pulling ? 'Updating\u2026' : refAt ? 'Updated ' + refAt : ''; b.classList.toggle('on', !!pulling); b.setAttribute('aria-busy', !!pulling); b.setAttribute('aria-label', 'Refresh' + (t ? '. ' + t : '')); b.lastChild.textContent = t;
+}
+function pullEnd() { pulling = 0; refShow(); }
 function pullNew() {
-  if (Date.now() - pulling < 30000) return;
-  pulling = Date.now();
+  if (pulling) return;
+  pulling = pulled = Date.now(); refShow();
   call('apiFetch', [S.token, { rm: BOARD[S.page] ? S.brm : S.rm }], function (r) {
-    pulling = 0;
     if (!r.ok) tell('Showing the last saved numbers', r.error);
     else if ((r.data.hid || []).length) tell('ATS hides some calls', 'Calls not available: ' + r.data.hid.join(', '));
-    if (BOARD[S.page]) board(true);
-    load(true, BOARD[S.page]);
-  });
+    if (BOARD[S.page]) board(true, true);
+    load(true, true, pullEnd);
+  }, true);
 }
 function pullAuto() {
-  if (PV || !S.token || !S.v || S.v.none || Date.now() - pulled < 300000) return;
-  pulled = Date.now();
-  call('apiFetch', [S.token, { auto: 1 }], function (r) { if (r.ok && r.data.fetched) load(true, true); }, true);   // no numbers from ATS: the saved ones stay, without a message
+  if (PV || !S.token || !S.v || S.v.none || pulling || Date.now() - pulled < 300000) return;
+  pulling = pulled = Date.now(); refShow();
+  call('apiFetch', [S.token, { auto: 1 }], function (r) { if (r.ok && r.data.fetched) load(true, true, pullEnd); else pullEnd(); }, true);   // no numbers from ATS: the saved ones stay, without a message
 }
 setInterval(function () { if (S.token && S.v && !document.hidden) load(true, true); }, 180000);
 /* ---------- live moments: every open screen asks once a minute who has fixed a visit or booked ---------- */
@@ -909,9 +916,9 @@ function shell() {
   document.body.classList.toggle('adm', adm); document.body.classList.toggle('crm', crm); document.body.classList.toggle('chatp', S.page === 'chat'); dress(!adm && !crm);
   $('uini').innerHTML = ava(u.rm || u.id); $('unam').textContent = u.id; $('urol').textContent = boss() ? '' : [u.title, u.company].filter(Boolean).join(', '); $('bnm').innerHTML = boss() ? '' : '<small>' + hail() + ',</small>' + esc(first(u.id)); document.body.classList.toggle('gho', boss()); hqShow();
   $('ttl').textContent = named(S.page) ? named(S.page) : S.page === 'crm' && !adm ? 'Hi ' + first(S.peek ? v.rm || u.id : u.id) : S.page === 'score' ? (v.team ? 'Team scorecard' : adm ? v.rm : 'Hi ' + first(S.peek ? v.rm : u.id)) : bd || plain || adm ? title(S.page) : T()[S.page];
-  var rd = bd ? S.b && S.b.readAt && 'Numbers read at ' + S.b.readAt : v.callsAt && 'Calls updated ' + v.callsAt, ref = '<button class="ic" id="ref" aria-label="Refresh" title="' + (rd ? rd + '. ' : '') + 'Press to refresh">' + ic('ref') + '</button>';
+  var rd = bd ? S.b && S.b.readAt && 'Numbers read at ' + S.b.readAt : v.callsAt && 'Calls updated ' + v.callsAt, ref = '<button class="ic" id="ref" aria-label="Refresh" title="' + (rd ? rd + '. ' : '') + 'Press to refresh">' + ic('ref') + '<span role="status"></span></button>'; refAt = (bd ? S.b && S.b.callsAt : v.callsAt) || v.callsAt || '';
   $('fil').innerHTML = (u.vt && u.vt.length && S.page !== 'look' && S.page !== 'me' ? dd('team', u.team ? u.team.key : '', [['', 'All my teams']].concat(u.vt.map(function (t) { return [t.key, t.name]; })), 'users', 'Whose team') : '') + (onHead() ? hdFil() : '') + (peek ? '<button id="back" class="go">Back to my view</button>' : '') + (crm ? '<button id="adl" class="go" data-add="1">' + (adm ? 'Add leads' : 'Add a lead') + '</button><button class="ic" id="cref" aria-label="Refresh" title="Refresh">' + ic('ref') + '</button>' : '') + (plain ? '' : (bd && S.page !== 'grow' ? dd('bwho', S.brm, [['', 'Everyone']].concat(v.names.map(function (x) { return [x, first(x)]; })), 'user', 'Whose numbers') : '') + ((adm || peek) && !bd && S.page !== 'lead' ? dd('who', S.rm, (peek ? [] : [['', 'Whole team']]).concat(v.names.map(function (x) { return [x, x]; })), 'user', 'Whose scorecard') : '') +
-    dd('per', bd ? S.bper : S.period, PERIODS, 'cal', 'Period') + ref) + (adm && !v.team && !plain && !bd && !v.none ? '<button id="peek">See it as an RM</button>' : '');
+    dd('per', bd ? S.bper : S.period, PERIODS, 'cal', 'Period') + ref) + (adm && !v.team && !plain && !bd && !v.none ? '<button id="peek">See it as an RM</button>' : ''); refShow();
 }
 function board(fresh, quiet) {
   var per = S.bper, rm = S.brm; S.bq = per;
@@ -1875,9 +1882,10 @@ function rpDraw(c) {
 function rpTabs() { return can('lw') ? '<div class="seg2" role="group" aria-label="Which report"><button type="button" data-kind="team" aria-pressed="' + (RO.kind !== 'lead') + '">Team numbers</button><button type="button" data-kind="lead" aria-pressed="' + (RO.kind === 'lead') + '">Leads</button></div>' : ''; }
 PG.rp = function () { return isAdm() ? rpTabs() + (RO.kind === 'lead' && can('lw') ? rpLead() : rpTeam()) : '<section class="g"><p>Only the manager shares reports.</p></section>'; };
 function rpLead() {
+  setTimeout(lwPull, 0);
   if (!LW || !LW.err && Date.now() - lwAt > 60000) setTimeout(function () { if (!LW || Date.now() - lwAt > 30000) { lwAt = Date.now(); lwLoad(!!LW); } }, 0);
   if (!LW) return '<section class="g"><h2>Reading your leads</h2><span class="load" style="display:block;margin-top:14px"><i></i></span></section>';
-  if (LW.err || !LW.on) return '<section class="g"><p>' + esc(LW.err || 'The first leads show here after the sheet\'s next update.') + '</p><button class="go" data-lw="load">Try again</button></section>';
+  if (LW.err || !LW.on) return '<section class="g"><p>' + esc(LW.err || (lwBusy ? 'Reading your new leads. This takes a few seconds.' : 'New leads did not come this time.')) + '</p><button class="go" data-lw="load">Try again</button></section>';
   return lwRepPage(lwList());
 }
 function rpTeam() {
@@ -1904,14 +1912,21 @@ function rpClick(b) {
 }
 /* ---------- Lead Watch ---------- */
 READS.apiWatch = 1;
-var LW = null, LO = { day: 'today', rm: '', show: 'all', rep: false, notes: true, txt: null, src: '', type: 'table', st: '', q: '' }, lwAt = 0, lwGap = 0;
+var LW = null, LO = { day: 'today', rm: '', show: 'all', rep: false, notes: true, txt: null, src: '', type: 'table', st: '', q: '' }, lwAt = 0, lwGap = 0, lwBusy = 0, lwTry = 0;
 function lwT(s) { return s ? Date.parse(String(s).slice(0, 19).replace(' ', 'T') + '+05:30') : 0; }
 function lwH(s) { if (!s) return ''; var h = Number(s.slice(11, 13)); return ((h % 12) || 12) + ':' + s.slice(14, 16) + (h < 12 ? ' AM' : ' PM'); }
 function lwSpan(ms) { var s = Math.max(0, Math.floor(Math.abs(ms) / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? h + 'h ' + m + 'm' : m + ':' + ('0' + s % 60).slice(-2); }
 function lwNm(x) { x = String(x || '').trim(); return !x ? 'Lead' : x === x.toUpperCase() ? x.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }) : x; }
 function lwNow() { return Date.now() + lwGap; }
 function lwSet(d) { LW = d; lwAt = Date.now(); lwGap = lwT(d.now) - Date.now(); }
-function lwLoad(quiet) { call('apiWatch', [S.token], function (r) { if (r.ok) lwSet(r.data); else if (!LW) LW = { err: r.error }; if ((S.page === 'lw' || S.page === 'rp' && RO.kind === 'lead') && !document.querySelector('.dd.open') && ['lwt', 'lhq'].indexOf(document.activeElement.id) < 0) draw(); }, quiet); }
+function lwLoad(quiet) { call('apiWatch', [S.token], function (r) { if (r.ok) lwSet(r.data); else if (!LW) LW = { err: r.error }; lwShow(); }, quiet); }
+function lwShow() { if ((S.page === 'lw' || S.page === 'rp' && RO.kind === 'lead') && !document.querySelector('.dd.open') && ['lwt', 'lhq'].indexOf(document.activeElement.id) < 0) draw(); }
+/* New leads from ATS: by itself every 5 minutes while the page is open, at once with the button. The saved ones show meanwhile. */
+function lwPull(now) {
+  if (lwBusy || PV || !S.token || !now && (Date.now() - lwTry < 300000 || LW && LW.read && lwNow() - lwT(LW.read) < 300000)) return;
+  lwBusy = 1; lwTry = Date.now(); lwShow();
+  call('apiWatchNew', [S.token], function (r) { lwBusy = 0; if (r.ok) { lwSet(r.data); if (lwLong()) lwAsk(true); } else if (LW) LW.miss = true; lwShow(); }, true);
+}
 /* What a lead needs now. The clock runs here every second; "missed" waits until ATS was read after the deadline. */
 function lwState(r) {
   var now = lwNow(), read = lwT(LW.read), due = lwT(r.clock) + 300000;
@@ -1929,7 +1944,7 @@ function lwState(r) {
 function lwGapTxt(r) { if (!r.c1) return 'Not called'; var m = Math.round((lwT(r.c1) - lwT(r.clock)) / 60000); return lwH(r.c1) + (m <= 0 ? ', at once' : ', after ' + (m >= 60 ? Math.floor(m / 60) + 'h ' + m % 60 + 'm' : m + ' min')) + (lwT(r.c1) > lwT(r.clock) + 300000 ? ' (late)' : ''); }
 
 var LSRC = ['Google Ads', 'Facebook', '99 Acres', 'Magic Bricks'];
-function lwOld() { return !LW.read || LW.state !== 'ok' && LW.state !== '' ? 'ATS not read since ' + (LW.read ? when(LW.read.slice(0, 16)) : 'the start') + (LW.state === 'token' ? '. Open ATS on your Mac so the token refreshes.' : '. It tries again in a few minutes.') : ''; }
+function lwOld() { return !lwBusy && LW.miss ? 'New leads did not come this time.' + (LW.read ? ' These are from ' + when(LW.read.slice(0, 16)) + '.' : '') + ' It tries again in a few minutes.' : ''; }
 /* ---------- which leads: day, source and RM, the same filter for Lead Watch, the report and the history ---------- */
 var LH = {}, LDAY = [['today', 'Today'], ['yesterday', 'Yesterday'], ['week', 'This week'], ['7', 'Last 7 days'], ['all', 'All, up to 45 days']], LNAME = { 'Google Ads': 'Google', Facebook: 'Facebook', '99 Acres': '99 Acres', 'Magic Bricks': 'Magic Bricks' };
 function lwPlus(k) { return new Date(Date.parse(LW.today) + k * 86400000).toISOString().slice(0, 10); }
@@ -1949,7 +1964,7 @@ function lwTitle() { return (LO.src ? LNAME[LO.src] || LO.src : 'All') + ' leads
 function lwWhen(s) { return !s ? '' : (s.slice(0, 10) === LW.today ? '' : lwDm(s.slice(0, 10)) + ', ') + lwH(s); }
 function lwStage(r) { var s = /^callback$/i.test(r.stage) && r.sub ? r.sub : r.stage || 'Not set'; return s.charAt(0).toUpperCase() + s.slice(1); }
 function lwBar(more) {
-  return '<div class="lwb">' + dd('lwd', LO.day, LDAY, 'cal', 'Day') + dd('lws', LO.src, [['', 'All sources']].concat(LSRC.map(function (s) { return [s, LNAME[s] + ' leads']; })), 'source', 'Lead source') + (isAdm() ? dd('lwr', LO.rm, [['', 'All RMs']].concat(LW.rms.map(function (x) { return [x, first(x)]; })), 'user', 'RM') : '') + '<button type="button" class="ic" data-lw="load" aria-label="Refresh" title="Refresh">' + ic('ref') + '</button>' + (more || '') + '</div>';
+  return '<div class="lwb">' + dd('lwd', LO.day, LDAY, 'cal', 'Day') + dd('lws', LO.src, [['', 'All sources']].concat(LSRC.map(function (s) { return [s, LNAME[s] + ' leads']; })), 'source', 'Lead source') + (isAdm() ? dd('lwr', LO.rm, [['', 'All RMs']].concat(LW.rms.map(function (x) { return [x, first(x)]; })), 'user', 'RM') : '') + '<button type="button" class="ic rf' + (lwBusy ? ' on' : '') + '" data-lw="load" aria-busy="' + !!lwBusy + '" title="Press to refresh">' + ic('ref') + '<span role="status">' + (lwBusy ? 'Updating\u2026' : LW.read ? 'Updated ' + lwWhen(LW.read) : 'Refresh') + '</span></button>' + (more || '') + '</div>';
 }
 /* ---------- the count table: one table, an RM in each column ---------- */
 function lwCounts(L) {
@@ -2005,10 +2020,11 @@ function lwRepPage(L) {
 PICK.lwd = function (v) { LO.day = v; LO.more = 0; if (lwLong()) lwAsk(); draw(); }; PICK.lwr = function (v) { LO.rm = v; LO.more = 0; draw(); }; PICK.lws = function (v) { LO.src = v; LO.more = 0; LO.st = ''; draw(); };
 document.addEventListener('input', function (e) { if (e.target.id !== 'lhq') return; LO.q = e.target.value; clearTimeout(LO.qt); LO.qt = setTimeout(function () { draw(); var q = $('lhq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 300); });
 PG.lw = function () {
+  setTimeout(lwPull, 0);
   if (!LW || Date.now() - lwAt > 60000 && !LW.err) { setTimeout(function () { if (S.page === 'lw' && Date.now() - lwAt > 30000) { lwAt = Date.now(); lwLoad(true); } }, 0); }
   if (!LW) return '<section class="g"><h2>Reading your new leads</h2><span class="load" style="display:block;margin-top:14px"><i></i></span></section>';
   if (LW.err) return '<section class="g"><p>' + esc(LW.err) + '</p><button class="go" data-lw="load">Try again</button></section>';
-  if (!LW.on) return '<section class="g"><h2>Lead Watch is getting ready</h2><p>The first leads show here after the sheet\'s next update.</p></section>';
+  if (!LW.on) return '<section class="g"><h2>Lead Watch is getting ready</h2><p>' + (lwBusy ? 'Reading your new leads. This takes a few seconds.' : 'New leads did not come this time.') + '</p>' + (lwBusy ? '' : '<button class="go" data-lw="load">Try again</button>') + '</section>';
   if (lwLong()) setTimeout(lwAsk, 0);
   var adm = isAdm(), L = lwList(), old = lwOld();
   if (LO.rep) return lwRepPage(L);
@@ -2018,7 +2034,7 @@ PG.lw = function () {
   return lwBar('<button type="button" class="go" data-lw="rep">' + ic('list') + ' Lead report</button><button type="button" data-lw="hist">Lead history</button>') +
     (old ? '<section class="g" style="border-color:var(--bad)"><p class="dn" style="margin:0">' + esc(old) + '</p></section>' : '') +
     '<section class="g"><h2>' + (LO.src ? LNAME[LO.src] + ' leads' : 'New leads') + ', ' + (LO.day === 'today' ? 'today' : LO.day === 'yesterday' ? 'yesterday' : lwSpanTxt()) + '</h2>' + stats((LO.src ? [LO.src] : LSRC).map(function (s) { return [s, L.filter(function (r) { return r.src === s; }).length]; }).concat([['First call late or missed', cnt(function (x) { return x[1].k === 'miss' || x[1].late; })]])) +
-    (adm && !LO.rm && L.length ? '<div class="scroll" style="margin-top:14px"><table><thead><tr><th>RM</th>' + (LO.src ? [LO.src] : LSRC).map(function (s) { return '<th>' + s + '</th>'; }).join('') + '<th>Total</th><th>Late or missed</th></tr></thead><tbody class="num">' + LW.rms.map(function (m) { var A = X.filter(function (x) { return x[0].rm === m; }); return '<tr><td>' + esc(first(m)) + '</td>' + (LO.src ? [LO.src] : LSRC).map(function (s) { return '<td>' + A.filter(function (x) { return x[0].src === s; }).length + '</td>'; }).join('') + '<td>' + A.length + '</td><td>' + A.filter(function (x) { return x[1].k === 'miss' || x[1].late; }).length + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') + '<p class="mut">ATS read at ' + (lwH(LW.read) || 'no time yet') + '. It is read about every 5 minutes.</p></section>' +
+    (adm && !LO.rm && L.length ? '<div class="scroll" style="margin-top:14px"><table><thead><tr><th>RM</th>' + (LO.src ? [LO.src] : LSRC).map(function (s) { return '<th>' + s + '</th>'; }).join('') + '<th>Total</th><th>Late or missed</th></tr></thead><tbody class="num">' + LW.rms.map(function (m) { var A = X.filter(function (x) { return x[0].rm === m; }); return '<tr><td>' + esc(first(m)) + '</td>' + (LO.src ? [LO.src] : LSRC).map(function (s) { return '<td>' + A.filter(function (x) { return x[0].src === s; }).length + '</td>'; }).join('') + '<td>' + A.length + '</td><td>' + A.filter(function (x) { return x[1].k === 'miss' || x[1].late; }).length + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') + '<p class="mut">While this page is open, new leads come every 5 minutes.</p></section>' +
     '<div class="chs" style="margin-top:14px">' + tabs.map(function (t) { return '<button type="button" data-lws="' + t[0] + '" aria-pressed="' + (LO.show === t[0]) + '">' + t[1] + ' ' + t[2] + '</button>'; }).join('') + '</div>' +
     (show.length ? '<div class="lwl">' + show.slice(0, 80).map(function (x) { return lwCard(x[0], x[1], adm); }).join('') + '</div>' : '<section class="g" style="margin-top:14px"><p>' + (L.length ? 'Nothing here right now.' : 'No new leads yet.') + '</p></section>');
 };
@@ -2030,7 +2046,7 @@ setInterval(function () {
   if (S.page !== 'lw' || !LW || !LW.list || LO.rep || document.hidden) return; var by = {}; LW.list.forEach(function (r) { by[r.id] = r; });
   document.querySelectorAll('[data-lwt]').forEach(function (e) { var r = by[e.dataset.lwt], s = r && lwState(r); if (!s) return; e.textContent = s.big; var x = document.querySelector('[data-lwx="' + r.id + '"]'); if (x && x.textContent !== s.t) { x.textContent = s.t; x.style.color = s.c; e.closest('.lwc').style.setProperty('--k', s.c); } });
 }, 1000);
-setInterval(function () { if (S.token && S.page === 'lw' && !LO.rep && !document.hidden) lwLoad(true); }, 60000);
+setInterval(function () { if (S.token && S.page === 'lw' && !LO.rep && !document.hidden) { lwLoad(true); lwPull(); } }, 60000);
 /* News from the once-a-minute check: a new lead for the RM, a missed call for the manager */
 function lwNews(w) {
   if (!w || !w.on || S.peek) return; lwSet(Object.assign({ rms: LW && LW.rms || [] }, w, { rms: LW && LW.rms || S.v.names || [] }));
@@ -2072,7 +2088,7 @@ function lwDraw(c, L) {
 }
 function lwClick(b) {
   var d = b.dataset, a = d.lw, say = function (t) { if ($('lwm')) $('lwm').textContent = t; }, txt = $('lwt') ? $('lwt').value.trim() : '';
-  if (d.lws) { LO.show = d.lws; draw(); return; } if (a === 'load') { if (LW && LW.err) LW = null; lwLoad(); if (lwLong()) lwAsk(true); return; } if (d.lt) { LO.type = d.lt; LO.more = 0; draw(); return; } if (d.lst != null) { LO.st = d.lst; LO.more = 0; draw(); return; } if (a === 'more') { LO.more = (LO.more || 40) + 40; draw(); return; } if (a === 'rep' || a === 'back' || a === 'hist') { LO.rep = a !== 'back'; if (a !== 'back') LO.type = a === 'hist' ? 'hist' : 'table'; draw(); scrollTo(0, 0); return; } if (a === 'notes') { LO.notes = !LO.notes; draw(); return; }
+  if (d.lws) { LO.show = d.lws; draw(); return; } if (a === 'load') { if (LW && LW.err) { LW = null; lwLoad(); } lwPull(true); return; } if (d.lt) { LO.type = d.lt; LO.more = 0; draw(); return; } if (d.lst != null) { LO.st = d.lst; LO.more = 0; draw(); return; } if (a === 'more') { LO.more = (LO.more || 40) + 40; draw(); return; } if (a === 'rep' || a === 'back' || a === 'hist') { LO.rep = a !== 'back'; if (a !== 'back') LO.type = a === 'hist' ? 'hist' : 'table'; draw(); scrollTo(0, 0); return; } if (a === 'notes') { LO.notes = !LO.notes; draw(); return; }
   if (a === 'msg') { copyTxt(txt); if (encodeURIComponent(txt).length > 6000) { window.open('https://wa.me/', '_blank'); say('The message is long, so it is copied. Open your group and paste it.'); } else { window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); say('Choose your group in WhatsApp. The message is copied too.'); } return; }
   if (a === 'copyt') { copyTxt(txt).then(function (k) { say(k ? 'Message copied.' : 'Copying is blocked here. Select the text and copy it.'); }); return; } if (!LP.blob) return;
   if (a === 'pic') navigator.share({ files: [LP.file] }).then(function () { say('Shared.'); }, function (e) { if (!e || e.name !== 'AbortError') say('Sharing did not open here. Use Copy picture.'); });
